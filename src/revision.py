@@ -164,24 +164,94 @@ def make_record(key, name, series, pv_kwp_by_chain) -> Record:
                   year_id=yid, years=years)
 
 
-def load_records(dataset: str = 'sarah2') -> dict:
-    """Records for every site of ``dataset`` ('sarah2': v1 four sites,
-    2005-2020; 'sarah3': six sites, 2005-2023, when the files exist)."""
+def load_records(dataset: str = 'sarah2', keys=None) -> dict:
+    """Records for every site of ``dataset``:
+    'sarah2'            v1 inputs: four cities, PVGIS-SARAH2 2005-2020, no horizon
+    'sarah3'            v2 inputs: six sites, PVGIS-SARAH3 2005-2023, terrain horizon on
+    'sarah3_nohorizon'  as 'sarah3' with the terrain horizon off
+    """
     from . import pvgis_series as ps
     from .validation import chain_from_poa
-    from .sites import SITES
+    from .sites import SITES_V2
     losses = LossChain()
     out = {}
     if dataset == 'sarah2':
         series = ps.load_all()
     else:
-        series = ps.load_all_v2()
+        series = ps.load_all_v2(horizon=(dataset != 'sarah3_nohorizon'), keys=keys)
     for key, s in series.items():
-        site = SITES[key]
+        if keys is not None and key not in keys:
+            continue
+        site = SITES_V2[key]
         pvk = {'study': chain_from_poa(s, site, pdc0_w=1000.0, losses=losses).values,
                'pvgis': (s.data['p_pvgis_w'].values / s.kwp) * losses.derate}
         out[key] = make_record(key, site.name, s, pvk)
     return out
+
+
+def subset_years(rec: Record, years) -> Record:
+    """The record restricted to ``years`` (hours kept in order)."""
+    m = np.isin(rec.index.year.values, list(years))
+    idx = rec.index[m]
+    ys = sorted(set(idx.year))
+    return Record(key=rec.key, name=rec.name, index=idx,
+                  pv_kwp={k: np.ascontiguousarray(v[m]) for k, v in rec.pv_kwp.items()},
+                  t_air=np.ascontiguousarray(rec.t_air[m]), g_poa=np.ascontiguousarray(rec.g_poa[m]),
+                  year_id=(idx.year.values - ys[0]).astype(np.int64), years=ys)
+
+
+def tmy_from_record(rec: Record, months: dict) -> Record:
+    """Typical-year Record assembled from the hourly record itself: month m
+    is taken from year ``months[m]`` (the PVGIS TMY selection, ISO 15927-4),
+    29 February dropped. Both PV chains, the air temperature and the
+    plane-of-array irradiance are therefore the record's own values, so a
+    typical-year design and a multi-year design differ only in the weather
+    sample."""
+    yr = rec.index.year.values
+    mo = rec.index.month.values
+    dy = rec.index.day.values
+    parts = []
+    for m in range(1, 13):
+        sel = (yr == months[m]) & (mo == m) & ~((mo == 2) & (dy == 29))
+        parts.append(np.where(sel)[0])
+    pos = np.concatenate(parts)
+    assert len(pos) == 8760, len(pos)
+    idx = pd.date_range('1990-01-01 00:00', periods=8760, freq='h', tz='UTC') + pd.Timedelta(minutes=int(rec.index[0].minute))
+    return Record(key=rec.key, name=rec.name, index=idx,
+                  pv_kwp={k: np.ascontiguousarray(v[pos]) for k, v in rec.pv_kwp.items()},
+                  t_air=np.ascontiguousarray(rec.t_air[pos]), g_poa=np.ascontiguousarray(rec.g_poa[pos]),
+                  year_id=np.zeros(8760, dtype=np.int64), years=[1990])
+
+
+def auto_grid(rec: Record, sc: 'Scenario', max_designs: int = 4200, chains=None):
+    """PV and battery grids for one site: a coarse pass finds the cheapest
+    design with no unmet hour in the record under every chain; the fine grid
+    spans 100 Wp / 0.75 kWh to 1.3 times that design's PV and 1.4 times its
+    battery, in 25 Wp x 0.125 kWh steps where the grid stays below
+    ``max_designs`` and 50 Wp x 0.25 kWh otherwise."""
+    chains = chains or CHAINS
+    pv_c = np.arange(200, 6001, 200, dtype=float)
+    b_c = np.array([1, 1.5, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24], dtype=float) * sc.load_w / 14.64
+    pv_c = pv_c * sc.load_w / 14.64
+    g = grid_eval(rec, sc, pv_c, b_c, chains=chains)
+    i, d = select_design(g, 0.0, 0, chains)
+    if d is None:
+        pv_max, b_max = pv_c[-1], b_c[-1]
+    else:
+        # cheapest zero-outage design plus the largest PV / battery among near-optimal ones
+        ok = np.ones(len(g['designs']), bool)
+        for ch in chains:
+            ok &= (g[ch]['lolp'] > 1e-12).sum(axis=1) == 0
+        near = ok & (g['cost'] <= g['cost'][i] * 1.10)
+        pv_max = max(w for (w, k), n in zip(g['designs'], near) if n) * 1.3
+        b_max = max(k for (w, k), n in zip(g['designs'], near) if n) * 1.4
+    scale = sc.load_w / 14.64
+    for dpv, db in ((25.0, 0.125), (50.0, 0.25), (100.0, 0.5)):
+        pv = np.arange(100.0 * scale, pv_max + dpv * scale, dpv * scale)
+        bat = np.round(np.arange(0.75 * scale, b_max + db * scale, db * scale), 4)
+        if len(pv) * len(bat) <= max_designs:
+            break
+    return pv, bat
 
 
 # ---------------------------------------------------------------------------
@@ -355,85 +425,94 @@ def tmy_design_on_grid(rec_tmy_pv: dict, sc: Scenario, pv_grid=PV_GRID, battery_
 # Block bootstrap
 # ---------------------------------------------------------------------------
 
+_BOOT_CACHE: dict = {}
+
+
 def seasonal_block_bootstrap(rec: Record, n_years: int, block_days: int, seed: int = 1):
     """Synthetic hourly sequence of ``n_years`` 365-day years built from
-    ``block_days``-day blocks: for each block of calendar days, a source year
+    ``block_days``-day blocks: for each block of calendar days a source year
     is drawn at random from the record and the same calendar days (and
-    hours) are copied, so seasonality and within-block persistence are kept
-    while multi-week sequences are recombined across years. Returns the
-    index array into the record (hours) and the synthetic year labels."""
+    hours) are copied, so the seasonal cycle and the within-block
+    persistence are kept while multi-week sequences are recombined across
+    years (a seasonal block bootstrap; blocks are contiguous in calendar
+    time, so a wet spell longer than one block can still be assembled from
+    blocks of different years). 29 February is never drawn. Returns the
+    hour positions in the record and the synthetic year labels."""
+    ck = (rec.key, len(rec.index), n_years, block_days, seed)
+    if ck in _BOOT_CACHE:
+        return _BOOT_CACHE[ck]
     rng = np.random.default_rng(seed)
     idx = rec.index
     years = rec.years
-    # start hour of each (year, day-of-year) for non-leap days 1..365
-    doy = idx.dayofyear.values
-    leap = idx.is_leap_year
-    # map 29 Feb out: use day index 0..364 skipping Feb 29
-    is_feb29 = (idx.month.values == 2) & (idx.day.values == 29)
-    dayidx = doy - 1 - ((leap) & (doy > 59)).astype(int)
-    hour_pos = {}
+    ny = len(years)
     yrs = idx.year.values
-    for i in range(len(idx)):
-        if is_feb29[i]:
-            continue
-        key = (yrs[i], dayidx[i])
-        if key not in hour_pos:
-            hour_pos[key] = i
-    starts = np.full((len(years), 365), -1, dtype=np.int64)
-    for (y, d), i in hour_pos.items():
-        starts[years.index(y), d] = i
-    # every day must have 24 consecutive hours from its start
-    out = []
-    labels = []
+    mo = idx.month.values
+    dy = idx.day.values
+    feb29 = (mo == 2) & (dy == 29)
+    # first hour position of every (year, non-leap day-of-year)
+    keep = np.where(~feb29)[0]
+    starts = keep.reshape(ny, 365, 24)[:, :, 0]          # [year, day] -> position
     nb = int(math.ceil(365 / block_days))
-    for yy in range(n_years):
-        for b in range(nb):
-            d0 = b * block_days
-            d1 = min(365, d0 + block_days)
-            src = int(rng.integers(0, len(years)))
-            for d in range(d0, d1):
-                s = starts[src, d]
-                if s < 0:                      # missing day (first/last hours of record)
-                    s = starts[(src + 1) % len(years), d]
-                out.append(np.arange(s, s + 24))
-        labels.append(np.full(365 * 24, yy))
-    return np.concatenate(out), np.concatenate(labels)
+    src = rng.integers(0, ny, size=(n_years, nb))
+    day_block = np.minimum(np.arange(365) // block_days, nb - 1)
+    src_day = src[:, day_block]                            # [synthetic year, day]
+    st = starts[src_day, np.arange(365)[None, :]]          # [n_years, 365]
+    pos = (st[:, :, None] + np.arange(24)[None, None, :]).reshape(-1)
+    lab = np.repeat(np.arange(n_years), 8760)
+    _BOOT_CACHE.clear()
+    _BOOT_CACHE[ck] = (pos, lab)
+    return pos, lab
+
+
+BOOT_THRESHOLDS = (0.0, 0.1, 0.5, 1.0, 2.0, 5.0)
 
 
 def bootstrap_reliability(rec: Record, chain: str, wp: float, kwh: float, sc: Scenario = CENTRAL,
-                          n_years: int = 2000, block_days: int = 10, seed: int = 1,
-                          target_pct: float = 1.0) -> dict:
-    """Annual LOLP distribution of a design over a long synthetic sequence
-    (governing-year conditions, continuous simulation)."""
-    pos, lab = seasonal_block_bootstrap(rec, n_years, block_days, seed)
+                          n_years: int = 3000, block_days: int = 10, seed: int = 7,
+                          chunk_years: int = 500) -> dict:
+    """Annual reliability of a design over ``n_years`` synthetic years
+    (governing-year ageing), simulated in chunks of ``chunk_years`` with
+    independent seeds. Returns exceedance probabilities of annual LOLP at
+    BOOT_THRESHOLDS (%), quantiles, and outage-length statistics."""
     g_pv, g_soh, _ = sc.governing_state()
-    pv_w = rec.pv_kwp[chain][pos] * (wp / 1000.0) * g_pv
     te_full, gp_full = _thermal_arrays(rec, sc.thermal)
-    te = te_full[pos]; gp = gp_full[pos]
-    o = run(rec, chain, wp, kwh, sc, pv_w=pv_w, t_env=te, g_poa=gp)
-    h, e, ev, lo, overall = outage_stats(o[0], lab.astype(np.int64), n_years)
-    lolp = h / 8760.0 * 100.0
-    exceed = (lolp > target_pct).mean()
-    return {'n_years': n_years, 'block_days': block_days, 'seed': seed,
-            'p_exceed': float(exceed),
-            'return_period_years': float(1.0 / exceed) if exceed > 0 else float('inf'),
-            'mean_lolp_pct': float(lolp.mean()),
-            'p95_lolp_pct': float(np.percentile(lolp, 95)),
-            'p99_lolp_pct': float(np.percentile(lolp, 99)),
-            'max_lolp_pct': float(lolp.max()),
-            'p_any_outage': float((h > 0).mean()),
-            'longest_h': int(overall),
-            'p99_longest_h': float(np.percentile(lo, 99))}
+    lolp_all, longest_all = [], []
+    overall = 0
+    n_chunks = int(math.ceil(n_years / chunk_years))
+    for c in range(n_chunks):
+        pos, lab = seasonal_block_bootstrap(rec, chunk_years, block_days, seed * 1000 + c)
+        pv_w = rec.pv_kwp[chain][pos] * (wp / 1000.0) * g_pv
+        o = run(rec, chain, wp, kwh, sc, pv_w=pv_w, t_env=te_full[pos], g_poa=gp_full[pos])
+        h, e, ev, lo, ov = outage_stats(o[0], lab.astype(np.int64), chunk_years)
+        lolp_all.append(h / 8760.0 * 100.0)
+        longest_all.append(lo)
+        overall = max(overall, int(ov))
+        del o, pv_w
+    lolp = np.concatenate(lolp_all)[:n_years]
+    lo = np.concatenate(longest_all)[:n_years]
+    out = {'n_years': int(len(lolp)), 'block_days': block_days, 'seed': seed,
+           'mean_lolp_pct': float(lolp.mean()),
+           'quantiles_lolp_pct': {str(q): float(np.percentile(lolp, q)) for q in (50, 80, 90, 95, 98, 99, 99.5)},
+           'max_lolp_pct': float(lolp.max()),
+           'longest_h': overall, 'p99_longest_h': float(np.percentile(lo, 99))}
+    for th in BOOT_THRESHOLDS:
+        p = float((lolp > th + 1e-12).mean())
+        out[f'p_exceed_{th:g}'] = p
+    p1 = out['p_exceed_1']
+    out['return_period_1pct_years'] = float(1.0 / p1) if p1 > 0 else None
+    p0 = out['p_exceed_0']
+    out['return_period_any_outage_years'] = float(1.0 / p0) if p0 > 0 else None
+    return out
 
 
-# ---------------------------------------------------------------------------
-# Typical meteorological year (step 1)
-# ---------------------------------------------------------------------------
-
-def tmy_record(key: str) -> Record:
-    """One-year Record built from the PVGIS TMY of ``key`` with this study's
-    chain (step-1 sizing, as in v1). The PVGIS-chain entry repeats the study
-    chain: PVGIS publishes no PV power for the TMY."""
+def tmy_record(key: str, rec: Record | None = None, horizon: bool = True) -> Record:
+    """Typical-year Record. With ``rec`` (v2): assembled from the record's
+    own months by the PVGIS 5.3 TMY month selection (see ``tmy_from_record``).
+    Without ``rec`` (v1 path): the PVGIS TMY file run through this study's
+    transposition and chain, as in v1.4.1 (PVGIS chain = study chain)."""
+    if rec is not None:
+        from . import pvgis_series as ps
+        return tmy_from_record(rec, ps.tmy_months_v2(key, horizon=horizon))
     import pvlib
     from .sites import SITES
     from .weather import get_or_create_tmy
@@ -456,12 +535,3 @@ def tmy_record(key: str) -> Record:
                   t_air=np.ascontiguousarray(w['temp_air'].values, dtype=float),
                   g_poa=np.ascontiguousarray(poa, dtype=float),
                   year_id=np.zeros(len(idx), dtype=np.int64), years=[int(idx.year[0])])
-
-
-def tmy_design(key: str, sc: Scenario = CENTRAL, target_pct: float = 1.0,
-               pv_grid=PV_GRID, battery_grid=BATTERY_GRID, rec: Record | None = None):
-    """Step 1: cheapest grid design with governing-year LOLP <= target on the TMY."""
-    rec = rec or tmy_record(key)
-    g = grid_eval(rec, sc, pv_grid, battery_grid, chains=('study',))
-    i, d = select_design(g, target_pct=target_pct, allowance=0, chains=('study',))
-    return d, g

@@ -1,0 +1,1157 @@
+{
+ "site": "Liverpool",
+ "pv_lfp": {
+  "A": {
+   "pv_wp": 675.0,
+   "battery_kwh": 1.75,
+   "0.035": {
+    "npc": 13784.396178505594,
+    "lcoe": 6.5238294996451245,
+    "annualised": 836.354941854507,
+    "npc_dedicated_1": 10488.09326004838,
+    "npc_shared": 8510.31150897405
+   },
+   "0.05": {
+    "npc": 12533.46054982082,
+    "lcoe": 6.9366600972912735,
+    "annualised": 889.2798244727404,
+    "npc_dedicated_1": 9714.67163661187,
+    "npc_shared": 8023.398288686501
+   },
+   "0.08": {
+    "npc": 10728.562510732645,
+    "lcoe": 7.839614953105714,
+    "annualised": 1005.0386369881517,
+    "npc_dedicated_1": 8593.607273014932,
+    "npc_shared": 7312.634130384303
+   },
+   "lcoe_delivered_5pct": 6.953824543546153,
+   "delivered_kwh_mean": 127.85649159111733,
+   "visit_cost_sensitivity_npc_5pct": {
+    "100.0": 9714.67163661187,
+    "200.0": 12533.46054982082,
+    "300.0": 15352.24946302977
+   },
+   "input_margin_npc_5pct": {
+    "1.25": 13781.675205648691,
+    "1.35": 14280.961067979839,
+    "1.45": 14780.246930310986
+   },
+   "cost_breakdown_npv_5pct": {
+    "CapEx (PV + battery + inverter + install)": 5262.5,
+    "Battery replacement": 730.3586233114779,
+    "Inverter replacement": 57.38742612875741,
+    "Annual O&M": 845.636673962685,
+    "Site visits": 5637.577826417901
+   }
+  },
+  "B": {
+   "pv_wp": 775.0,
+   "battery_kwh": 2.375,
+   "0.035": {
+    "npc": 14983.333043764085,
+    "lcoe": 7.091258031769145,
+    "annualised": 909.0992796728067,
+    "npc_dedicated_1": 11687.030125306872,
+    "npc_shared": 9709.248374232542
+   },
+   "0.05": {
+    "npc": 13681.802915289207,
+    "lcoe": 7.572211678030682,
+    "annualised": 970.7575371235325,
+    "npc_dedicated_1": 10863.014002080256,
+    "npc_shared": 9171.740654154886
+   },
+   "0.08": {
+    "npc": 11800.233976262169,
+    "lcoe": 8.622710697533476,
+    "annualised": 1105.4315114237909,
+    "npc_dedicated_1": 9665.278738544454,
+    "npc_shared": 8384.305595913826
+   },
+   "visit_cost_sensitivity_npc_5pct": {
+    "100.0": 10863.014002080256,
+    "200.0": 13681.802915289207,
+    "300.0": 16500.591828498156
+   },
+   "input_margin_npc_5pct": {
+    "1.25": 15217.103162484173,
+    "1.35": 15831.223261362158,
+    "1.45": 16445.343360240146
+   },
+   "cost_breakdown_npv_5pct": {
+    "CapEx (PV + battery + inverter + install)": 6150.0,
+    "Battery replacement": 991.2009887798629,
+    "Inverter replacement": 57.38742612875741,
+    "Annual O&M": 845.636673962685,
+    "Site visits": 5637.577826417901
+   }
+  },
+  "C": {
+   "pv_wp": 825.0,
+   "battery_kwh": 3.0,
+   "0.035": {
+    "npc": 15957.269909022578,
+    "lcoe": 7.55219937225912,
+    "annualised": 968.1919595236217,
+    "npc_dedicated_1": 12660.966990565363,
+    "npc_shared": 10683.185239491035
+   },
+   "0.05": {
+    "npc": 14605.145280757592,
+    "lcoe": 8.083236715148196,
+    "annualised": 1036.2709468819978,
+    "npc_dedicated_1": 11786.35636754864,
+    "npc_shared": 10095.083019623271
+   },
+   "0.08": {
+    "npc": 12646.905441791692,
+    "lcoe": 9.241393608211686,
+    "annualised": 1184.746660572737,
+    "npc_dedicated_1": 10511.950204073977,
+    "npc_shared": 9230.97706144335
+   },
+   "visit_cost_sensitivity_npc_5pct": {
+    "100.0": 11786.35636754864,
+    "200.0": 14605.145280757592,
+    "300.0": 17423.93419396654
+   },
+   "input_margin_npc_5pct": {
+    "1.25": 16371.281119319652,
+    "1.35": 17077.735454744477,
+    "1.45": 17784.1897901693
+   },
+   "cost_breakdown_npv_5pct": {
+    "CapEx (PV + battery + inverter + install)": 6812.5,
+    "Battery replacement": 1252.0433542482479,
+    "Inverter replacement": 57.38742612875741,
+    "Annual O&M": 845.636673962685,
+    "Site visits": 5637.577826417901
+   }
+  },
+  "D": {
+   "pv_wp": 850.0,
+   "battery_kwh": 3.0,
+   "0.035": {
+    "npc": 16069.769909022578,
+    "lcoe": 7.605442968076144,
+    "annualised": 975.0177885073641,
+    "npc_dedicated_1": 12773.466990565363,
+    "npc_shared": 10795.685239491035
+   },
+   "0.05": {
+    "npc": 14717.645280757592,
+    "lcoe": 8.145499986959141,
+    "annualised": 1044.253098328161,
+    "npc_dedicated_1": 11898.85636754864,
+    "npc_shared": 10207.583019623271
+   },
+   "0.08": {
+    "npc": 12759.405441791692,
+    "lcoe": 9.323600025086462,
+    "annualised": 1195.2855232160834,
+    "npc_dedicated_1": 10624.450204073977,
+    "npc_shared": 9343.47706144335
+   },
+   "lcoe_delivered_5pct": 8.145499986959141,
+   "delivered_kwh_mean": 128.2,
+   "visit_cost_sensitivity_npc_5pct": {
+    "100.0": 11898.85636754864,
+    "200.0": 14717.645280757592,
+    "300.0": 17536.43419396654
+   },
+   "input_margin_npc_5pct": {
+    "1.25": 16511.906119319654,
+    "1.35": 17229.610454744477,
+    "1.45": 17947.3147901693
+   },
+   "cost_breakdown_npv_5pct": {
+    "CapEx (PV + battery + inverter + install)": 6925.0,
+    "Battery replacement": 1252.0433542482479,
+    "Inverter replacement": 57.38742612875741,
+    "Annual O&M": 845.636673962685,
+    "Site visits": 5637.577826417901
+   }
+  }
+ },
+ "pv_agm": {
+  "A": {
+   "pv_wp": 800.0,
+   "battery_kwh": 3.0,
+   "npc_5pct": 14445.581904511966,
+   "lcoe_5pct": 7.994926156337051,
+   "npc_8pct": 12331.420318106728,
+   "lcoe_8pct": 9.01086114958558,
+   "pv_wp_per_w": 54.6448087431694,
+   "battery_wh_per_w": 204.91803278688525,
+   "autonomy_days_new": 4.269125683060109,
+   "study": {
+    "years_ok": 18,
+    "n_years": 19,
+    "mean_lolp_pct": 0.1296993419246897,
+    "max_lolp_pct": 1.0502283105022832,
+    "mean_lolh": 11.368421052631579,
+    "max_lolh": 92.0,
+    "mean_eens_kwh": 0.16149938319701687,
+    "max_eens_kwh": 1.3205721205753926,
+    "mean_loep_pct": 0.12585405161187235,
+    "max_loep_pct": 1.0297147682706045,
+    "mean_events": 0.6842105263157895,
+    "longest_h": 50,
+    "years_with_outage": 7,
+    "t_batt_min_c": 2.2098741418024894,
+    "t_batt_max_c": 38.188897899895025,
+    "t_batt_le0_h_per_yr": 0.0,
+    "t_batt_lt10_h_per_yr": 162.89473684210526,
+    "t_batt_gt40_h_per_yr": 0.0,
+    "curtailed_kwh_per_yr": 558.6273430706722,
+    "heater_kwh_per_yr": 0.0
+   },
+   "pvgis": {
+    "years_ok": 18,
+    "n_years": 19,
+    "mean_lolp_pct": 0.41014304043663313,
+    "max_lolp_pct": 2.2945205479452055,
+    "mean_lolh": 35.94736842105263,
+    "max_lolh": 201.0,
+    "mean_eens_kwh": 0.5115526394244287,
+    "max_eens_kwh": 2.8819520585123133,
+    "mean_loep_pct": 0.39867429522294556,
+    "max_loep_pct": 2.2471991872772357,
+    "mean_events": 2.1578947368421053,
+    "longest_h": 82,
+    "years_with_outage": 16,
+    "t_batt_min_c": 0.7378639997302644,
+    "t_batt_max_c": 38.19406612851356,
+    "t_batt_le0_h_per_yr": 0.0,
+    "t_batt_lt10_h_per_yr": 175.3684210526316,
+    "t_batt_gt40_h_per_yr": 0.0,
+    "curtailed_kwh_per_yr": 538.9545724889537,
+    "heater_kwh_per_yr": 0.0
+   },
+   "binding_chain": "pvgis",
+   "npc_5pct_low_price": 12976.701914288578,
+   "npc_5pct_life_5": 15535.319027823147,
+   "npc_5pct_life_10": 13628.856249771929,
+   "npc_5pct_shared": 9935.519643377645,
+   "max_lolp_final_year_pct": 2.0662100456621
+  },
+  "D": {
+   "pv_wp": 1000.0,
+   "battery_kwh": 5.25,
+   "npc_5pct": 17824.316888013935,
+   "lcoe_5pct": 9.864891442158711,
+   "npc_8pct": 15317.198751249289,
+   "lcoe_8pct": 11.192640230213456,
+   "pv_wp_per_w": 68.30601092896174,
+   "battery_wh_per_w": 358.60655737704917,
+   "autonomy_days_new": 7.470969945355191,
+   "study": {
+    "years_ok": 19,
+    "n_years": 19,
+    "mean_lolp_pct": 0.0,
+    "max_lolp_pct": 0.0,
+    "mean_lolh": 0.0,
+    "max_lolh": 0.0,
+    "mean_eens_kwh": 0.0,
+    "max_eens_kwh": 0.0,
+    "mean_loep_pct": 0.0,
+    "max_loep_pct": 0.0,
+    "mean_events": 0.0,
+    "longest_h": 0,
+    "years_with_outage": 0,
+    "t_batt_min_c": 3.868920597439292,
+    "t_batt_max_c": 37.14883317146568,
+    "t_batt_le0_h_per_yr": 0.0,
+    "t_batt_lt10_h_per_yr": 107.94736842105263,
+    "t_batt_gt40_h_per_yr": 0.0,
+    "curtailed_kwh_per_yr": 734.3002604661532,
+    "heater_kwh_per_yr": 0.0
+   },
+   "pvgis": {
+    "years_ok": 19,
+    "n_years": 19,
+    "mean_lolp_pct": 0.0,
+    "max_lolp_pct": 0.0,
+    "mean_lolh": 0.0,
+    "max_lolh": 0.0,
+    "mean_eens_kwh": 0.0,
+    "max_eens_kwh": 0.0,
+    "mean_loep_pct": 0.0,
+    "max_loep_pct": 0.0,
+    "mean_events": 0.0,
+    "longest_h": 0,
+    "years_with_outage": 0,
+    "t_batt_min_c": 3.8712147407512667,
+    "t_batt_max_c": 37.15581254491716,
+    "t_batt_le0_h_per_yr": 0.0,
+    "t_batt_lt10_h_per_yr": 111.42105263157895,
+    "t_batt_gt40_h_per_yr": 0.0,
+    "curtailed_kwh_per_yr": 709.4045130902057,
+    "heater_kwh_per_yr": 0.0
+   },
+   "binding_chain": "study",
+   "npc_5pct_low_price": 15253.776905123004,
+   "npc_5pct_life_5": 19731.356853808502,
+   "npc_5pct_life_10": 16395.046992218868,
+   "npc_5pct_shared": 13314.254626879614,
+   "max_lolp_final_year_pct": 0.0
+  }
+ },
+ "pv_lfp_dmfc": {
+  "pv_wp": 500.0,
+  "battery_kwh": 1.0,
+  "chain": "pvgis",
+  "hours": 168.57894736842104,
+  "energy_kwh": 7.586052631578947,
+  "starts": 21.842105263157894,
+  "max_hours_in_a_year": 218.0,
+  "lolh_max": 0.0,
+  "longest_h": 0,
+  "blocked_h_per_yr": 2.210526315789474,
+  "fuel_l_per_yr": 6.827447368421052,
+  "co2_kg_per_yr": 7.4419176315789475,
+  "backup_life_yr": 26.693724633156418,
+  "npc": 16389.078034949333,
+  "lcoe": 9.070556625963224,
+  "npc_8pct": 14559.464115083532,
+  "npc_shared": 11879.01577381501,
+  "npc_capex_range": [
+   14405.07803494933,
+   20055.078034949333
+  ],
+  "with_pv_scaled_1_over_1p35": {
+   "npc": 17802.152528614166,
+   "hours": 251.89473684210526,
+   "fuel_l_per_yr": 10.201736842105264,
+   "lolh_max": 0.0,
+   "backup_life_yr": 17.864605098203093
+  }
+ },
+ "pv_lfp_genset": {
+  "pv_wp": 100.0,
+  "battery_kwh": 1.0,
+  "chain": "pvgis",
+  "hours": 204.10526315789474,
+  "energy_kwh": 60.14197972139846,
+  "starts": 102.05263157894737,
+  "max_hours_in_a_year": 218.0,
+  "lolh_max": 0.0,
+  "longest_h": 0,
+  "blocked_h_per_yr": 0.0,
+  "fuel_l_per_yr": 54.86684210526316,
+  "co2_kg_per_yr": 147.04313684210527,
+  "backup_life_yr": 15.0,
+  "npc": 14685.481519229732,
+  "lcoe": 8.127698911168283,
+  "npc_8pct": 12460.26287388413,
+  "npc_shared": 12430.450388662572,
+  "with_pv_scaled_1_over_1p35": {
+   "npc": 14875.744264180263,
+   "hours": 261.57894736842104,
+   "fuel_l_per_yr": 69.39159157894737,
+   "lolh_max": 0.0,
+   "backup_life_yr": 15.0
+  }
+ },
+ "load_classes": {
+  "2 W": {
+   "load_w": 2.0,
+   "A": {
+    "pv_wp": 95.62841530054644,
+    "battery_kwh": 0.2391,
+    "pv_wp_per_w": 47.81420765027322,
+    "battery_wh_per_w": 119.55,
+    "npc_5pct": 8238.087650695388,
+    "lcoe_5pct": 33.37466424155365,
+    "t_batt_le0_h_per_yr": 51.05263157894737
+   },
+   "D": {
+    "pv_wp": 122.95081967213113,
+    "battery_kwh": 0.444,
+    "pv_wp_per_w": 61.475409836065566,
+    "battery_wh_per_w": 222.0,
+    "npc_5pct": 8589.983031462674,
+    "lcoe_5pct": 34.800285171948886,
+    "t_batt_le0_h_per_yr": 43.73684210526316
+   }
+  },
+  "5 W": {
+   "load_w": 5.0,
+   "A": {
+    "pv_wp": 239.07103825136608,
+    "battery_kwh": 0.5977,
+    "pv_wp_per_w": 47.81420765027322,
+    "battery_wh_per_w": 119.54,
+    "npc_5pct": 9284.260369585216,
+    "lcoe_5pct": 15.045194258884278,
+    "t_batt_le0_h_per_yr": 13.631578947368421
+   },
+   "D": {
+    "pv_wp": 307.37704918032784,
+    "battery_kwh": 1.0246,
+    "pv_wp_per_w": 61.475409836065566,
+    "battery_wh_per_w": 204.92,
+    "npc_5pct": 10068.63318807507,
+    "lcoe_5pct": 16.316274663331797,
+    "t_batt_le0_h_per_yr": 10.263157894736842
+   }
+  },
+  "15 W (study)": {
+   "load_w": 14.64,
+   "A": {
+    "pv_wp": 675.0,
+    "battery_kwh": 1.75,
+    "pv_wp_per_w": 46.10655737704918,
+    "battery_wh_per_w": 119.53551912568305,
+    "npc_5pct": 12533.46054982082,
+    "lcoe_5pct": 6.9366600972912735,
+    "t_batt_le0_h_per_yr": 0.10526315789473684
+   },
+   "D": {
+    "pv_wp": 850.0,
+    "battery_kwh": 3.0,
+    "pv_wp_per_w": 58.060109289617486,
+    "battery_wh_per_w": 204.91803278688525,
+    "npc_5pct": 14717.645280757592,
+    "lcoe_5pct": 8.145499986959141,
+    "t_batt_le0_h_per_yr": 0.0
+   }
+  },
+  "30 W": {
+   "load_w": 30.0,
+   "A": {
+    "pv_wp": 1434.4262295081967,
+    "battery_kwh": 3.5861,
+    "pv_wp_per_w": 47.814207650273225,
+    "battery_wh_per_w": 119.53666666666666,
+    "npc_5pct": 18002.44085018611,
+    "lcoe_5pct": 4.86217549815844,
+    "t_batt_le0_h_per_yr": 0.0
+   },
+   "D": {
+    "pv_wp": 1741.8032786885246,
+    "battery_kwh": 6.1475,
+    "pv_wp_per_w": 58.060109289617486,
+    "battery_wh_per_w": 204.91666666666666,
+    "npc_5pct": 22247.612187354738,
+    "lcoe_5pct": 6.008729358984064,
+    "t_batt_le0_h_per_yr": 0.0
+   }
+  }
+ },
+ "factorial_class_A": {
+  "levels": {
+   "degradation_pct_yr": [
+    0.3,
+    0.5,
+    1.0
+   ],
+   "battery_life_yr": [
+    8,
+    12,
+    15
+   ],
+   "eol_soh": [
+    0.7,
+    0.8
+   ],
+   "irradiance_scale": [
+    0.9,
+    1.0,
+    1.1
+   ],
+   "winter_offset_k": [
+    -2.0,
+    0.0
+   ]
+  },
+  "n_runs": 108,
+  "grand_mean_lolp_pct": 0.6543429422241326,
+  "range_mean_lolp_pct": [
+   0.24800449923371196,
+   1.438825655350293
+  ],
+  "share_of_runs_meeting_class_A": 0.2962962962962963,
+  "main_effects_pp": {
+   "degradation_pct_yr": {
+    "0.3": -0.1327442237046509,
+    "0.5": -0.05445947776164395,
+    "1.0": 0.1872037014662955
+   },
+   "battery_life_yr": {
+    "8": 0.04237590688606718,
+    "12": 0.04237590688606718,
+    "15": -0.08475181377213381
+   },
+   "eol_soh": {
+    "0.7": 0.11715970149275545,
+    "0.8": -0.11715970149275501
+   },
+   "irradiance_scale": {
+    "0.9": 0.23459191993521655,
+    "1.0": -0.030253424560255482,
+    "1.1": -0.20433849537496046
+   },
+   "winter_offset_k": {
+    "-2.0": 0.017369402593964245,
+    "0.0": -0.017369402593963468
+   }
+  },
+  "max_abs_interaction_pp": {
+   "degradation_pct_yr x battery_life_yr": 0.0756221235622403,
+   "degradation_pct_yr x eol_soh": 0.02084533508376507,
+   "degradation_pct_yr x irradiance_scale": 0.05753301113679732,
+   "degradation_pct_yr x winter_offset_k": 0.0029872897936581433,
+   "battery_life_yr x eol_soh": 0.009530630145157981,
+   "battery_life_yr x irradiance_scale": 0.025578381012263063,
+   "battery_life_yr x winter_offset_k": 0.0009016512608940319,
+   "eol_soh x irradiance_scale": 0.026665910446951213,
+   "eol_soh x winter_offset_k": 0.002876680956410582,
+   "irradiance_scale x winter_offset_k": 0.003437902627111522
+  },
+  "variance_share_main_effects": {
+   "degradation_pct_yr": 0.25647414839599164,
+   "battery_life_yr": 0.04967152413112341,
+   "eol_soh": 0.1898436137286173,
+   "irradiance_scale": 0.45042812273733135,
+   "winter_offset_k": 0.004172623909317095
+  },
+  "variance_share_interactions": 0.049409967097619134
+ },
+ "enclosures_charge_limit_5c": {
+  "insulated_cabinet": {
+   "enclosure_capex_gbp": 250.0,
+   "A": {
+    "pv_wp": 650.0,
+    "battery_kwh": 2.0,
+    "npc_5pct": 12700.297496008176,
+    "lcoe_5pct": 7.028996222878576,
+    "npc_8pct": 10864.731096944455,
+    "lcoe_8pct": 7.939116567002399,
+    "pv_wp_per_w": 44.39890710382514,
+    "battery_wh_per_w": 136.61202185792348,
+    "autonomy_days_new": 4.553734061930783,
+    "study": {
+     "years_ok": 18,
+     "n_years": 19,
+     "mean_lolp_pct": 0.1417288167645703,
+     "max_lolp_pct": 1.5410958904109588,
+     "mean_lolh": 12.421052631578947,
+     "max_lolh": 135.0,
+     "mean_eens_kwh": 0.17712224803614082,
+     "max_eens_kwh": 1.9447703894291184,
+     "mean_loep_pct": 0.13804903904429344,
+     "max_loep_pct": 1.51643273372907,
+     "mean_events": 0.5789473684210527,
+     "longest_h": 88,
+     "years_with_outage": 7,
+     "t_batt_min_c": 1.684770965274442,
+     "t_batt_max_c": 38.749584687915814,
+     "t_batt_le0_h_per_yr": 0.0,
+     "t_batt_lt10_h_per_yr": 299.1578947368421,
+     "t_batt_gt40_h_per_yr": 0.0,
+     "curtailed_kwh_per_yr": 429.47938727718883,
+     "heater_kwh_per_yr": 0.0
+    },
+    "pvgis": {
+     "years_ok": 18,
+     "n_years": 19,
+     "mean_lolp_pct": 0.425788908981789,
+     "max_lolp_pct": 2.7168949771689497,
+     "mean_lolh": 37.31578947368421,
+     "max_lolh": 238.0,
+     "mean_eens_kwh": 0.5320017129799144,
+     "max_eens_kwh": 3.426970976313282,
+     "mean_loep_pct": 0.41464114109305944,
+     "max_loep_pct": 2.672177134261298,
+     "mean_events": 1.894736842105263,
+     "longest_h": 116,
+     "years_with_outage": 13,
+     "t_batt_min_c": 0.7673408336877413,
+     "t_batt_max_c": 38.750393285980905,
+     "t_batt_le0_h_per_yr": 0.0,
+     "t_batt_lt10_h_per_yr": 311.6842105263158,
+     "t_batt_gt40_h_per_yr": 0.0,
+     "curtailed_kwh_per_yr": 414.10275331761284,
+     "heater_kwh_per_yr": 0.0
+    },
+    "binding_chain": "pvgis"
+   },
+   "D": {
+    "pv_wp": 850.0,
+    "battery_kwh": 3.0,
+    "npc_5pct": 14717.645280757592,
+    "lcoe_5pct": 8.145499986959141,
+    "npc_8pct": 12759.405441791692,
+    "lcoe_8pct": 9.323600025086462,
+    "pv_wp_per_w": 58.060109289617486,
+    "battery_wh_per_w": 204.91803278688525,
+    "autonomy_days_new": 6.830601092896175,
+    "study": {
+     "years_ok": 19,
+     "n_years": 19,
+     "mean_lolp_pct": 0.0,
+     "max_lolp_pct": 0.0,
+     "mean_lolh": 0.0,
+     "max_lolh": 0.0,
+     "mean_eens_kwh": 0.0,
+     "max_eens_kwh": 0.0,
+     "mean_loep_pct": 0.0,
+     "max_loep_pct": 0.0,
+     "mean_events": 0.0,
+     "longest_h": 0,
+     "years_with_outage": 0,
+     "t_batt_min_c": 2.166227136924913,
+     "t_batt_max_c": 38.17816528674255,
+     "t_batt_le0_h_per_yr": 0.0,
+     "t_batt_lt10_h_per_yr": 243.31578947368422,
+     "t_batt_gt40_h_per_yr": 0.0,
+     "curtailed_kwh_per_yr": 602.7340593858114,
+     "heater_kwh_per_yr": 0.0
+    },
+    "pvgis": {
+     "years_ok": 19,
+     "n_years": 19,
+     "mean_lolp_pct": 0.0,
+     "max_lolp_pct": 0.0,
+     "mean_lolh": 0.0,
+     "max_lolh": 0.0,
+     "mean_eens_kwh": 0.0,
+     "max_eens_kwh": 0.0,
+     "mean_loep_pct": 0.0,
+     "max_loep_pct": 0.0,
+     "mean_events": 0.0,
+     "longest_h": 0,
+     "years_with_outage": 0,
+     "t_batt_min_c": 2.1663525364687177,
+     "t_batt_max_c": 38.17985771471428,
+     "t_batt_le0_h_per_yr": 0.0,
+     "t_batt_lt10_h_per_yr": 244.1578947368421,
+     "t_batt_gt40_h_per_yr": 0.0,
+     "curtailed_kwh_per_yr": 582.229284545709,
+     "heater_kwh_per_yr": 0.0
+    },
+    "binding_chain": "study"
+   }
+  },
+  "insulated_self_heating": {
+   "enclosure_capex_gbp": 350.0,
+   "A": {
+    "pv_wp": 650.0,
+    "battery_kwh": 2.0,
+    "npc_5pct": 12800.297496008176,
+    "lcoe_5pct": 7.084341353377195,
+    "npc_8pct": 10964.731096944455,
+    "lcoe_8pct": 8.012188937557756,
+    "pv_wp_per_w": 44.39890710382514,
+    "battery_wh_per_w": 136.61202185792348,
+    "autonomy_days_new": 4.553734061930783,
+    "study": {
+     "years_ok": 18,
+     "n_years": 19,
+     "mean_lolp_pct": 0.1501402563223689,
+     "max_lolp_pct": 1.495433789954338,
+     "mean_lolh": 13.157894736842104,
+     "max_lolh": 131.0,
+     "mean_eens_kwh": 0.1883665192363186,
+     "max_eens_kwh": 1.8998873765701176,
+     "mean_loep_pct": 0.14681674807953954,
+     "max_loep_pct": 1.481435250088983,
+     "mean_events": 0.7894736842105263,
+     "longest_h": 67,
+     "years_with_outage": 9,
+     "t_batt_min_c": 1.8741204494819907,
+     "t_batt_max_c": 38.749584687915814,
+     "t_batt_le0_h_per_yr": 0.0,
+     "t_batt_lt10_h_per_yr": 260.94736842105266,
+     "t_batt_gt40_h_per_yr": 0.0,
+     "curtailed_kwh_per_yr": 429.00472216752695,
+     "heater_kwh_per_yr": 0.48641513748548515
+    },
+    "pvgis": {
+     "years_ok": 18,
+     "n_years": 19,
+     "mean_lolp_pct": 0.43661674959912694,
+     "max_lolp_pct": 2.865296803652968,
+     "mean_lolh": 38.26315789473684,
+     "max_lolh": 251.0,
+     "mean_eens_kwh": 0.5483207302582492,
+     "max_eens_kwh": 3.643215820844123,
+     "mean_loep_pct": 0.42737860567085295,
+     "max_loep_pct": 2.8407938319080475,
+     "mean_events": 1.894736842105263,
+     "longest_h": 118,
+     "years_with_outage": 13,
+     "t_batt_min_c": -0.25109064034868434,
+     "t_batt_max_c": 38.750393285980905,
+     "t_batt_le0_h_per_yr": 0.10526315789473684,
+     "t_batt_lt10_h_per_yr": 277.57894736842104,
+     "t_batt_gt40_h_per_yr": 0.0,
+     "curtailed_kwh_per_yr": 413.63911014848117,
+     "heater_kwh_per_yr": 0.4816683963758036
+    },
+    "binding_chain": "pvgis"
+   },
+   "D": {
+    "pv_wp": 850.0,
+    "battery_kwh": 3.0,
+    "npc_5pct": 14817.645280757592,
+    "lcoe_5pct": 8.20084511745776,
+    "npc_8pct": 12859.405441791692,
+    "lcoe_8pct": 9.39667239564182,
+    "pv_wp_per_w": 58.060109289617486,
+    "battery_wh_per_w": 204.91803278688525,
+    "autonomy_days_new": 6.830601092896175,
+    "study": {
+     "years_ok": 19,
+     "n_years": 19,
+     "mean_lolp_pct": 0.0,
+     "max_lolp_pct": 0.0,
+     "mean_lolh": 0.0,
+     "max_lolh": 0.0,
+     "mean_eens_kwh": 0.0,
+     "max_eens_kwh": 0.0,
+     "mean_loep_pct": 0.0,
+     "max_loep_pct": 0.0,
+     "mean_events": 0.0,
+     "longest_h": 0,
+     "years_with_outage": 0,
+     "t_batt_min_c": 2.5157460055681162,
+     "t_batt_max_c": 38.17816528674255,
+     "t_batt_le0_h_per_yr": 0.0,
+     "t_batt_lt10_h_per_yr": 207.89473684210526,
+     "t_batt_gt40_h_per_yr": 0.0,
+     "curtailed_kwh_per_yr": 602.3561191391289,
+     "heater_kwh_per_yr": 0.37807212930606765
+    },
+    "pvgis": {
+     "years_ok": 19,
+     "n_years": 19,
+     "mean_lolp_pct": 0.0,
+     "max_lolp_pct": 0.0,
+     "mean_lolh": 0.0,
+     "max_lolh": 0.0,
+     "mean_eens_kwh": 0.0,
+     "max_eens_kwh": 0.0,
+     "mean_loep_pct": 0.0,
+     "max_loep_pct": 0.0,
+     "mean_events": 0.0,
+     "longest_h": 0,
+     "years_with_outage": 0,
+     "t_batt_min_c": 2.513550922539886,
+     "t_batt_max_c": 38.17985771471428,
+     "t_batt_le0_h_per_yr": 0.0,
+     "t_batt_lt10_h_per_yr": 211.68421052631578,
+     "t_batt_gt40_h_per_yr": 0.0,
+     "curtailed_kwh_per_yr": 581.877019321941,
+     "heater_kwh_per_yr": 0.3524213780473743
+    },
+    "binding_chain": "study"
+   }
+  },
+  "buried": {
+   "enclosure_capex_gbp": 650.0,
+   "A": {
+    "pv_wp": 650.0,
+    "battery_kwh": 1.75,
+    "npc_5pct": 12820.96054982082,
+    "lcoe_5pct": 7.095777347474804,
+    "npc_8pct": 11016.062510732645,
+    "lcoe_8pct": 8.049698018452366,
+    "pv_wp_per_w": 44.39890710382514,
+    "battery_wh_per_w": 119.53551912568305,
+    "autonomy_days_new": 3.9845173041894353,
+    "study": {
+     "years_ok": 18,
+     "n_years": 19,
+     "mean_lolp_pct": 0.21078174514060435,
+     "max_lolp_pct": 1.5639269406392695,
+     "mean_lolh": 18.473684210526315,
+     "max_lolh": 137.0,
+     "mean_eens_kwh": 0.25773927819754294,
+     "max_eens_kwh": 1.9537790389369785,
+     "mean_loep_pct": 0.2008715022955179,
+     "max_loep_pct": 1.523457219022895,
+     "mean_events": 1.4736842105263157,
+     "longest_h": 53,
+     "years_with_outage": 12,
+     "t_batt_min_c": 5.838003817688433,
+     "t_batt_max_c": 24.490449418730304,
+     "t_batt_le0_h_per_yr": 0.0,
+     "t_batt_lt10_h_per_yr": 14.31578947368421,
+     "t_batt_gt40_h_per_yr": 0.0,
+     "curtailed_kwh_per_yr": 429.6140663241461,
+     "heater_kwh_per_yr": 0.0
+    },
+    "pvgis": {
+     "years_ok": 18,
+     "n_years": 19,
+     "mean_lolp_pct": 0.5302539322330828,
+     "max_lolp_pct": 2.7968036529680362,
+     "mean_lolh": 46.473684210526315,
+     "max_lolh": 245.0,
+     "mean_eens_kwh": 0.6599291673958693,
+     "max_eens_kwh": 3.5279354244183954,
+     "mean_loep_pct": 0.514317569842984,
+     "max_loep_pct": 2.750904060011349,
+     "mean_events": 2.9473684210526314,
+     "longest_h": 89,
+     "years_with_outage": 18,
+     "t_batt_min_c": 5.0859172917241215,
+     "t_batt_max_c": 24.575515885471432,
+     "t_batt_le0_h_per_yr": 0.0,
+     "t_batt_lt10_h_per_yr": 31.842105263157894,
+     "t_batt_gt40_h_per_yr": 0.0,
+     "curtailed_kwh_per_yr": 414.28916968789997,
+     "heater_kwh_per_yr": 0.0
+    },
+    "binding_chain": "pvgis"
+   },
+   "D": {
+    "pv_wp": 850.0,
+    "battery_kwh": 3.0,
+    "npc_5pct": 15117.645280757592,
+    "lcoe_5pct": 8.366880508953619,
+    "npc_8pct": 13159.405441791692,
+    "lcoe_8pct": 9.615889507307893,
+    "pv_wp_per_w": 58.060109289617486,
+    "battery_wh_per_w": 204.91803278688525,
+    "autonomy_days_new": 6.830601092896175,
+    "study": {
+     "years_ok": 19,
+     "n_years": 19,
+     "mean_lolp_pct": 0.0,
+     "max_lolp_pct": 0.0,
+     "mean_lolh": 0.0,
+     "max_lolh": 0.0,
+     "mean_eens_kwh": 0.0,
+     "max_eens_kwh": 0.0,
+     "mean_loep_pct": 0.0,
+     "max_loep_pct": 0.0,
+     "mean_events": 0.0,
+     "longest_h": 0,
+     "years_with_outage": 0,
+     "t_batt_min_c": 9.75520244204082,
+     "t_batt_max_c": 24.15707148688071,
+     "t_batt_le0_h_per_yr": 0.0,
+     "t_batt_lt10_h_per_yr": 2.6315789473684212,
+     "t_batt_gt40_h_per_yr": 0.0,
+     "curtailed_kwh_per_yr": 602.7340196317724,
+     "heater_kwh_per_yr": 0.0
+    },
+    "pvgis": {
+     "years_ok": 19,
+     "n_years": 19,
+     "mean_lolp_pct": 0.0,
+     "max_lolp_pct": 0.0,
+     "mean_lolh": 0.0,
+     "max_lolh": 0.0,
+     "mean_eens_kwh": 0.0,
+     "max_eens_kwh": 0.0,
+     "mean_loep_pct": 0.0,
+     "max_loep_pct": 0.0,
+     "mean_events": 0.0,
+     "longest_h": 0,
+     "years_with_outage": 0,
+     "t_batt_min_c": 9.746437082730294,
+     "t_batt_max_c": 24.15299631215736,
+     "t_batt_le0_h_per_yr": 0.0,
+     "t_batt_lt10_h_per_yr": 2.5789473684210527,
+     "t_batt_gt40_h_per_yr": 0.0,
+     "curtailed_kwh_per_yr": 582.2292430937187,
+     "heater_kwh_per_yr": 0.0
+    },
+    "binding_chain": "study"
+   }
+  }
+ },
+ "cashflow_class_A": [
+  {
+   "year": 0,
+   "CapEx (PV + battery + inverter + install)": 5262.5,
+   "Battery replacement": 0.0,
+   "Inverter replacement": 0.0,
+   "Annual O&M": 0.0,
+   "Site visits": 0.0,
+   "total": 5262.5,
+   "discount_factor_5pct": 1.0,
+   "energy_kwh": 0.0
+  },
+  {
+   "year": 1,
+   "CapEx (PV + battery + inverter + install)": 0.0,
+   "Battery replacement": 0.0,
+   "Inverter replacement": 0.0,
+   "Annual O&M": 60.0,
+   "Site visits": 400.0,
+   "total": 460.0,
+   "discount_factor_5pct": 0.9523809523809523,
+   "energy_kwh": 128.2
+  },
+  {
+   "year": 2,
+   "CapEx (PV + battery + inverter + install)": 0.0,
+   "Battery replacement": 0.0,
+   "Inverter replacement": 0.0,
+   "Annual O&M": 60.0,
+   "Site visits": 400.0,
+   "total": 460.0,
+   "discount_factor_5pct": 0.9070294784580498,
+   "energy_kwh": 128.2
+  },
+  {
+   "year": 3,
+   "CapEx (PV + battery + inverter + install)": 0.0,
+   "Battery replacement": 0.0,
+   "Inverter replacement": 0.0,
+   "Annual O&M": 60.0,
+   "Site visits": 400.0,
+   "total": 460.0,
+   "discount_factor_5pct": 0.863837598531476,
+   "energy_kwh": 128.2
+  },
+  {
+   "year": 4,
+   "CapEx (PV + battery + inverter + install)": 0.0,
+   "Battery replacement": 0.0,
+   "Inverter replacement": 0.0,
+   "Annual O&M": 60.0,
+   "Site visits": 400.0,
+   "total": 460.0,
+   "discount_factor_5pct": 0.8227024747918819,
+   "energy_kwh": 128.2
+  },
+  {
+   "year": 5,
+   "CapEx (PV + battery + inverter + install)": 0.0,
+   "Battery replacement": 0.0,
+   "Inverter replacement": 0.0,
+   "Annual O&M": 60.0,
+   "Site visits": 400.0,
+   "total": 460.0,
+   "discount_factor_5pct": 0.7835261664684589,
+   "energy_kwh": 128.2
+  },
+  {
+   "year": 6,
+   "CapEx (PV + battery + inverter + install)": 0.0,
+   "Battery replacement": 0.0,
+   "Inverter replacement": 0.0,
+   "Annual O&M": 60.0,
+   "Site visits": 400.0,
+   "total": 460.0,
+   "discount_factor_5pct": 0.7462153966366274,
+   "energy_kwh": 128.2
+  },
+  {
+   "year": 7,
+   "CapEx (PV + battery + inverter + install)": 0.0,
+   "Battery replacement": 0.0,
+   "Inverter replacement": 0.0,
+   "Annual O&M": 60.0,
+   "Site visits": 400.0,
+   "total": 460.0,
+   "discount_factor_5pct": 0.7106813301301214,
+   "energy_kwh": 128.2
+  },
+  {
+   "year": 8,
+   "CapEx (PV + battery + inverter + install)": 0.0,
+   "Battery replacement": 0.0,
+   "Inverter replacement": 0.0,
+   "Annual O&M": 60.0,
+   "Site visits": 400.0,
+   "total": 460.0,
+   "discount_factor_5pct": 0.676839362028687,
+   "energy_kwh": 128.2
+  },
+  {
+   "year": 9,
+   "CapEx (PV + battery + inverter + install)": 0.0,
+   "Battery replacement": 0.0,
+   "Inverter replacement": 0.0,
+   "Annual O&M": 60.0,
+   "Site visits": 400.0,
+   "total": 460.0,
+   "discount_factor_5pct": 0.6446089162177971,
+   "energy_kwh": 128.2
+  },
+  {
+   "year": 10,
+   "CapEx (PV + battery + inverter + install)": 0.0,
+   "Battery replacement": 0.0,
+   "Inverter replacement": 0.0,
+   "Annual O&M": 60.0,
+   "Site visits": 400.0,
+   "total": 460.0,
+   "discount_factor_5pct": 0.6139132535407591,
+   "energy_kwh": 128.2
+  },
+  {
+   "year": 11,
+   "CapEx (PV + battery + inverter + install)": 0.0,
+   "Battery replacement": 0.0,
+   "Inverter replacement": 0.0,
+   "Annual O&M": 60.0,
+   "Site visits": 400.0,
+   "total": 460.0,
+   "discount_factor_5pct": 0.5846792890864373,
+   "energy_kwh": 128.2
+  },
+  {
+   "year": 12,
+   "CapEx (PV + battery + inverter + install)": 0.0,
+   "Battery replacement": 1225.0,
+   "Inverter replacement": 0.0,
+   "Annual O&M": 60.0,
+   "Site visits": 400.0,
+   "total": 1685.0,
+   "discount_factor_5pct": 0.5568374181775593,
+   "energy_kwh": 128.2
+  },
+  {
+   "year": 13,
+   "CapEx (PV + battery + inverter + install)": 0.0,
+   "Battery replacement": 0.0,
+   "Inverter replacement": 0.0,
+   "Annual O&M": 60.0,
+   "Site visits": 400.0,
+   "total": 460.0,
+   "discount_factor_5pct": 0.5303213506452945,
+   "energy_kwh": 128.2
+  },
+  {
+   "year": 14,
+   "CapEx (PV + battery + inverter + install)": 0.0,
+   "Battery replacement": 0.0,
+   "Inverter replacement": 0.0,
+   "Annual O&M": 60.0,
+   "Site visits": 400.0,
+   "total": 460.0,
+   "discount_factor_5pct": 0.5050679529955185,
+   "energy_kwh": 128.2
+  },
+  {
+   "year": 15,
+   "CapEx (PV + battery + inverter + install)": 0.0,
+   "Battery replacement": 0.0,
+   "Inverter replacement": 150.0,
+   "Annual O&M": 60.0,
+   "Site visits": 400.0,
+   "total": 610.0,
+   "discount_factor_5pct": 0.48101709809097,
+   "energy_kwh": 128.2
+  },
+  {
+   "year": 16,
+   "CapEx (PV + battery + inverter + install)": 0.0,
+   "Battery replacement": 0.0,
+   "Inverter replacement": 0.0,
+   "Annual O&M": 60.0,
+   "Site visits": 400.0,
+   "total": 460.0,
+   "discount_factor_5pct": 0.45811152199140004,
+   "energy_kwh": 128.2
+  },
+  {
+   "year": 17,
+   "CapEx (PV + battery + inverter + install)": 0.0,
+   "Battery replacement": 0.0,
+   "Inverter replacement": 0.0,
+   "Annual O&M": 60.0,
+   "Site visits": 400.0,
+   "total": 460.0,
+   "discount_factor_5pct": 0.4362966876108571,
+   "energy_kwh": 128.2
+  },
+  {
+   "year": 18,
+   "CapEx (PV + battery + inverter + install)": 0.0,
+   "Battery replacement": 0.0,
+   "Inverter replacement": 0.0,
+   "Annual O&M": 60.0,
+   "Site visits": 400.0,
+   "total": 460.0,
+   "discount_factor_5pct": 0.415520654867483,
+   "energy_kwh": 128.2
+  },
+  {
+   "year": 19,
+   "CapEx (PV + battery + inverter + install)": 0.0,
+   "Battery replacement": 0.0,
+   "Inverter replacement": 0.0,
+   "Annual O&M": 60.0,
+   "Site visits": 400.0,
+   "total": 460.0,
+   "discount_factor_5pct": 0.39573395701665043,
+   "energy_kwh": 128.2
+  },
+  {
+   "year": 20,
+   "CapEx (PV + battery + inverter + install)": 0.0,
+   "Battery replacement": 0.0,
+   "Inverter replacement": 0.0,
+   "Annual O&M": 60.0,
+   "Site visits": 400.0,
+   "total": 460.0,
+   "discount_factor_5pct": 0.3768894828730004,
+   "energy_kwh": 128.2
+  },
+  {
+   "year": 21,
+   "CapEx (PV + battery + inverter + install)": 0.0,
+   "Battery replacement": 0.0,
+   "Inverter replacement": 0.0,
+   "Annual O&M": 60.0,
+   "Site visits": 400.0,
+   "total": 460.0,
+   "discount_factor_5pct": 0.35894236464095275,
+   "energy_kwh": 128.2
+  },
+  {
+   "year": 22,
+   "CapEx (PV + battery + inverter + install)": 0.0,
+   "Battery replacement": 0.0,
+   "Inverter replacement": 0.0,
+   "Annual O&M": 60.0,
+   "Site visits": 400.0,
+   "total": 460.0,
+   "discount_factor_5pct": 0.3418498710866216,
+   "energy_kwh": 128.2
+  },
+  {
+   "year": 23,
+   "CapEx (PV + battery + inverter + install)": 0.0,
+   "Battery replacement": 0.0,
+   "Inverter replacement": 0.0,
+   "Annual O&M": 60.0,
+   "Site visits": 400.0,
+   "total": 460.0,
+   "discount_factor_5pct": 0.3255713057967825,
+   "energy_kwh": 128.2
+  },
+  {
+   "year": 24,
+   "CapEx (PV + battery + inverter + install)": 0.0,
+   "Battery replacement": 1225.0,
+   "Inverter replacement": 0.0,
+   "Annual O&M": 60.0,
+   "Site visits": 400.0,
+   "total": 1685.0,
+   "discount_factor_5pct": 0.31006791028265,
+   "energy_kwh": 128.2
+  },
+  {
+   "year": 25,
+   "CapEx (PV + battery + inverter + install)": 0.0,
+   "Battery replacement": -1122.9166666666665,
+   "Inverter replacement": -50.0,
+   "Annual O&M": 60.0,
+   "Site visits": 400.0,
+   "total": -712.9166666666665,
+   "discount_factor_5pct": 0.29530277169776187,
+   "energy_kwh": 128.2
+  }
+ ]
+}

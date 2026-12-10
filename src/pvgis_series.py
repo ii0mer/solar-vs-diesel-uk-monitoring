@@ -129,6 +129,89 @@ def load_all(data_dir=DATA_DIR) -> dict:
             for k, f in FILES.items()}
 
 
+# ---------------------------------------------------------------------------
+# Revision (v2.0): PVGIS 5.3, PVGIS-SARAH3, 2005-2023, six sites, 1 kWp
+# ---------------------------------------------------------------------------
+DATA_DIR_V2 = Path(__file__).resolve().parents[1] / 'data' / 'pvgis_v2'
+
+
+def _v2_path(name: str, data_dir=DATA_DIR_V2) -> Path:
+    p = Path(data_dir) / name
+    return p if p.exists() else Path(str(p) + '.gz')
+
+
+def _read_text(path: Path) -> str:
+    if str(path).endswith('.gz'):
+        import gzip
+        with gzip.open(path, 'rt', encoding='utf-8', errors='ignore') as fh:
+            return fh.read()
+    return path.read_text(encoding='utf-8', errors='ignore')
+
+
+def load_seriescalc_v2(key: str, horizon: bool = True, plane: str = 'tilted',
+                       data_dir=DATA_DIR_V2) -> PvgisSeries:
+    """One v2 file: ``plane='tilted'`` (latitude tilt, PV power for 1 kWp,
+    terrain horizon on or off) or ``plane='horizontal'`` (irradiance only,
+    horizon off; used for the comparison with ground measurements)."""
+    if plane == 'horizontal':
+        name = f'{key}_sarah3_2005_2023_ghi.csv'
+    else:
+        name = f'{key}_sarah3_2005_2023{"_horizon" if horizon else ""}.csv'
+    path = _v2_path(name, data_dir)
+    text = _read_text(path)
+    meta = _parse_header(text)
+    lines = text.splitlines()
+    start = next(i for i, l in enumerate(lines) if l.startswith('time,'))
+    end = start + 1
+    while end < len(lines) and lines[end].strip() and lines[end][0].isdigit():
+        end += 1
+    df = pd.read_csv(io.StringIO('\n'.join(lines[start:end])))
+    df['time'] = pd.to_datetime(df['time'], format='%Y%m%d:%H%M', utc=True)
+    df = df.set_index('time')
+    df = df.rename(columns={
+        'P': 'p_pvgis_w', 'Gb(i)': 'poa_direct', 'Gd(i)': 'poa_sky_diffuse',
+        'Gr(i)': 'poa_ground_diffuse', 'H_sun': 'sun_elevation',
+        'T2m': 'temp_air', 'WS10m': 'wind_speed', 'Int': 'reconstructed'})
+    df['poa_global'] = (df['poa_direct'] + df['poa_sky_diffuse']
+                        + df['poa_ground_diffuse'])
+    return PvgisSeries(site_key=key, kwp=1.0, slope_deg=meta['slope_deg'],
+                       elevation_m=meta['elevation_m'], latitude=meta['latitude'],
+                       longitude=meta['longitude'], horizon=horizon, data=df)
+
+
+def load_all_v2(horizon: bool = True, keys=None, data_dir=DATA_DIR_V2) -> dict:
+    from .sites import SITE_ORDER_V2
+    return {k: load_seriescalc_v2(k, horizon=horizon, data_dir=data_dir)
+            for k in (keys or SITE_ORDER_V2)}
+
+
+def tmy_months_v2(key: str, horizon: bool = True, data_dir=DATA_DIR_V2) -> dict:
+    """Month -> source year of the PVGIS 5.3 TMY (ISO 15927-4 selection over
+    2005-2023), read from the header of the TMY file."""
+    path = _v2_path(f'{key}_tmy{"_horizon" if horizon else ""}.csv', data_dir)
+    lines = _read_text(path).splitlines()
+    i = next(j for j, l in enumerate(lines) if l.strip().startswith('month,year'))
+    out = {}
+    for l in lines[i + 1:i + 13]:
+        m, y = l.split(',')[:2]
+        out[int(m)] = int(y)
+    return out
+
+
+def load_tmy_v2(key: str, horizon: bool = True, data_dir=DATA_DIR_V2) -> pd.DataFrame:
+    """The PVGIS 5.3 TMY as served (horizontal-plane columns), for checks."""
+    path = _v2_path(f'{key}_tmy{"_horizon" if horizon else ""}.csv', data_dir)
+    lines = _read_text(path).splitlines()
+    start = next(i for i, l in enumerate(lines) if l.startswith('time(UTC)'))
+    end = start + 1
+    while end < len(lines) and lines[end].strip() and lines[end][0].isdigit():
+        end += 1
+    df = pd.read_csv(io.StringIO('\n'.join(lines[start:end])))
+    df['time'] = pd.to_datetime(df['time(UTC)'], format='%Y%m%d:%H%M', utc=True)
+    return df.set_index('time').rename(columns={'G(h)': 'ghi', 'Gb(n)': 'dni', 'Gd(h)': 'dhi',
+                                                 'T2m': 'temp_air', 'WS10m': 'wind_speed'})
+
+
 def load_edinburgh_horizon(data_dir=DATA_DIR) -> PvgisSeries:
     return load_seriescalc(Path(data_dir) / EDINBURGH_HORIZON_FILE,
                            site_key='edinburgh', horizon=True)

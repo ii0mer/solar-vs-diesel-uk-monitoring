@@ -48,3 +48,7 @@ data/pvgis/*_synthetic.csv
 
 # Monte Carlo raw draws are seed-reproducible (seed=42); not tracked
 results/*.npz
+
+# v2 raw inputs (large; compressed copies are committed instead)
+data/pvgis_v2/*.csv
+results/v2/*/grid_*.npz

@@ -1,0 +1,92 @@
+{
+ "params": {
+  "agm_capex_gbp_per_kwh": 450.0,
+  "agm_capex_low_gbp_per_kwh": 250.0,
+  "agm_life_years": 7,
+  "dmfc_capex_gbp": 5000.0,
+  "dmfc_capex_range_gbp": [
+   3016.0,
+   8666.0
+  ],
+  "dmfc_backup_w": 45.0,
+  "dmfc_l_per_kwh": 0.9,
+  "methanol_gbp_per_l": 5.0,
+  "dmfc_life_h": 4500.0,
+  "dmfc_min_start_c": 3.0,
+  "dmfc_min_run_h": 1,
+  "genset_capex_gbp": 2450.0,
+  "genset_tank_gbp": 150.0,
+  "genset_enclosure_install_gbp": 1100.0,
+  "genset_backup_w": 480.0,
+  "genset_l_per_h": 0.25272,
+  "genset_min_run_h": 2,
+  "genset_service_h": 250.0,
+  "genset_service_parts_gbp": 25.0,
+  "genset_calendar_life_yr": 15.0,
+  "genset_exercise_h_per_yr": 13.0,
+  "visit_cost_gbp": 200.0,
+  "shared_station_visits_per_yr": 4,
+  "shared_marginal_diesel_gbp": 60.0,
+  "shared_marginal_solar_gbp": 20.0,
+  "fuel_ppl": 76.02,
+  "co2_kg_per_l_diesel": 2.68,
+  "co2_kg_per_l_methanol": 1.09
+ },
+ "diesel_A2": {
+  "0.035": {
+   "standby_code_12": {
+    "visits": 12,
+    "npc": 47232.06543716789,
+    "lcoe": 22.353822237686906
+   },
+   "wear_based_2": {
+    "visits": 2,
+    "npc": 14269.03625259574,
+    "lcoe": 6.753198212725908
+   },
+   "shared": {
+    "visits": 0,
+    "marginal_per_yr": 240.0,
+    "npc": 11631.993917829968,
+    "lcoe": 5.505148290729028
+   }
+  },
+  "0.05": {
+   "standby_code_12": {
+    "visits": 12,
+    "npc": 41052.11661177367,
+    "lcoe": 22.72034751123142
+   },
+   "wear_based_2": {
+    "visits": 2,
+    "npc": 12864.227479684172,
+    "lcoe": 7.119723486270422
+   },
+   "shared": {
+    "visits": 0,
+    "marginal_per_yr": 240.0,
+    "npc": 10609.196349117012,
+    "lcoe": 5.871673564273541
+   }
+  },
+  "0.08": {
+   "standby_code_12": {
+    "visits": 12,
+    "npc": 32190.87118397031,
+    "lcoe": 23.52263267654855
+   },
+   "wear_based_2": {
+    "visits": 2,
+    "npc": 10841.318806793166,
+    "lcoe": 7.922008651587554
+   },
+   "shared": {
+    "visits": 0,
+    "marginal_per_yr": 240.0,
+    "npc": 9133.354616618995,
+    "lcoe": 6.673958729590675
+   }
+  }
+ },
+ "diesel_A2_fuel_l_per_yr": 84.0
+}

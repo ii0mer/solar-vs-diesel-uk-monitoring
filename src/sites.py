@@ -59,6 +59,29 @@ SITES: Dict[str, Site] = {
 }
 
 
+# ---------------------------------------------------------------------------
+# Revision (v2.0): six sites. The four cities keep their v1 coordinates; two
+# Met Office observatories extend the gradient to an upland site and to 60 N.
+# SITES (above) is left unchanged so that the v1 pipeline reproduces v1.4.1.
+# ---------------------------------------------------------------------------
+SITES_V2: Dict[str, Site] = dict(SITES)
+SITES_V2['eskdalemuir'] = Site(
+    name='Eskdalemuir',          # Met Office Eskdalemuir Observatory, Southern Uplands
+    latitude=55.311,
+    longitude=-3.206,
+    altitude=242.0,
+    annual_ghi_proposal=float('nan'),
+)
+SITES_V2['lerwick'] = Site(
+    name='Lerwick',              # Met Office Lerwick Observatory, Shetland (BSRN station 51)
+    latitude=60.139,
+    longitude=-1.183,
+    altitude=80.0,
+    annual_ghi_proposal=float('nan'),
+)
+SITE_ORDER_V2 = ['southampton', 'birmingham', 'liverpool', 'eskdalemuir', 'edinburgh', 'lerwick']
+
+
 if __name__ == '__main__':
     for k, s in SITES.items():
         print(f"{k:12s} lat={s.latitude:6.2f} lon={s.longitude:6.2f} "
