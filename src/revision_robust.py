@@ -16,7 +16,7 @@ what:
            re-evaluated, and the designs re-sized on the site grid;
   thermal5c classes A and D under a 5 degC charge limit with the air
            temperature corrected for its bias against the station record
-           (graded over the day; and, as an upper bound, 3 K colder in every
+           (graded over the day; and, as a severe case, 3 K colder in every
            hour): the central designs re-evaluated and the three enclosure
            options re-sized. Needs results/v2/temperature_check.json;
   noheater classes A and D without the 3 W ancillary allowance of the
@@ -192,15 +192,17 @@ ANCILLARY_NOMINAL_W = 3.0                   # ancillary allowance of Table S2, b
 ANCILLARY_W = ANCILLARY_NOMINAL_W * 1.2     # its share of the 14.64 W design load
 
 
-def graded_correction(t_air, index, bias_min_by_month, bias_max_by_month):
+def graded_correction(t_air, index, bias_min_by_month, bias_max_by_month, day_start_hour=0):
     """Remove a bias of the daily minimum and of the daily maximum from an
     hourly temperature series: on each day the minimum is lowered by the
     bias of the minimum for its calendar month, the maximum by that of the
     maximum, and the hours between in proportion to their place in the
-    day's range. Biases are series minus reference, in K, keyed by month."""
+    day's range. Biases are series minus reference, in K, keyed by month.
+    Days run from ``day_start_hour`` (UTC); the correction is made day by
+    day and can leave a step at the day boundary."""
     import pandas as pd
     t = pd.Series(np.asarray(t_air, dtype=float), index=index)
-    g = t.groupby(index.floor('D'))
+    g = t.groupby((index - pd.Timedelta(hours=day_start_hour)).floor('D'))
     tmin, tmax = g.transform('min').values, g.transform('max').values
     rng = tmax - tmin
     w = np.where(rng > 1e-9, (tmax - t.values) / np.where(rng > 1e-9, rng, 1.0), 0.5)     # 1 at the daily minimum
@@ -210,12 +212,23 @@ def graded_correction(t_air, index, bias_min_by_month, bias_max_by_month):
     return np.ascontiguousarray(t.values - (bmx + (bmn - bmx) * w))
 
 
-def station_corrected_air(rec, key):
+def station_corrected_air(rec, key, day_start_hour=0):
     """Hourly air temperature of a record with the bias against the station
     record removed (results/v2/temperature_check.json), by calendar month
-    and graded over the day (``graded_correction``)."""
-    tc = json.loads((R.RESULTS / 'temperature_check.json').read_text())['monthly_2005_2023'][key]
-    return graded_correction(rec.t_air, rec.index, tc['tmin_bias_k_by_month'], tc['tmax_bias_k_by_month']), tc
+    and graded over the day (``graded_correction``). Returns (series, the
+    station comparison), or (None, None) where no monthly station series
+    was compared."""
+    tc = json.loads((R.RESULTS / 'temperature_check.json').read_text())['monthly_2005_2023'].get(key)
+    if tc is None:
+        return None, None
+    return graded_correction(rec.t_air, rec.index, tc['tmin_bias_k_by_month'], tc['tmax_bias_k_by_month'], day_start_hour), tc
+
+
+def frost_days_per_year(t_air, index):
+    """Days of air frost a year: days (UTC) whose minimum is below 0 degC, as in ``temperature_check``."""
+    import pandas as pd
+    dmin = pd.Series(np.asarray(t_air, dtype=float), index=index).groupby(index.floor('D')).min()
+    return float((dmin < 0.0).groupby(dmin.index.year).sum().mean())
 
 
 UNIFORM_OFFSETS_K = (-1.5, -2.0, -2.5, -2.75, -3.0)
@@ -225,12 +238,16 @@ def thermal5c(key, rec, site):
     """Classes A and D under a 5 degC charge limit with the air temperature
     corrected for its bias against the station record. Two corrections:
     ``station`` (graded over the day, by calendar month; the central case)
-    and ``uniform_3k`` (3 K off every hour: the bias of the winter daily
-    minimum applied to all hours, an upper bound). For each: the central
-    designs re-evaluated, and the three enclosure options of the 5 degC
-    analysis re-sized on the enclosure grid of the site, with the
-    reliability of the re-sized designs. ``uniform_scan`` shows how the
-    class A central design responds to the size of a uniform offset."""
+    and ``uniform_3k`` (3 K off every hour: about the bias of the winter
+    daily minimum applied to all hours, which is more than the bias of the
+    daily mean in any month but less than that of the minimum in December).
+    For each: the central designs re-evaluated, and the three enclosure
+    options of the 5 degC analysis re-sized on the enclosure grid of the
+    site, with the reliability of the re-sized designs. ``uniform_scan``
+    shows how the class A central design responds to the size of a uniform
+    offset and ``day_boundary_scan`` to the hour at which the days of the
+    graded correction begin. Returns None for a site without a monthly
+    station comparison."""
     sc = R.CENTRAL
     sc5 = replace(sc, chem=replace(sc.chem, t_block_c=5.0, t_full_c=10.0))
     g = site['grid']
@@ -238,6 +255,8 @@ def thermal5c(key, rec, site):
     pv_e = np.arange(g['pv'][0], g['pv'][1] * 1.5 + 1, step[0])
     b_e = np.arange(g['battery'][0], g['battery'][1] * 1.6 + 0.01, step[1])
     t_st, tc = station_corrected_air(rec, key)
+    if t_st is None:
+        return None
     recs = {'station': replace(rec, t_air=t_st, soil={}),
             'uniform_3k': replace(rec, t_air=np.ascontiguousarray(rec.t_air - 3.0), soil={})}
     winter = np.isin(rec.index.month.values, (11, 12, 1, 2, 3))
@@ -245,7 +264,13 @@ def thermal5c(key, rec, site):
            'station_correction': {'tmin_bias_k_by_month': tc['tmin_bias_k_by_month'], 'tmax_bias_k_by_month': tc['tmax_bias_k_by_month'],
                                   'mean_change_nov_mar_k': float((t_st - rec.t_air)[winter].mean()),
                                   'mean_change_all_k': float((t_st - rec.t_air).mean()),
-                                  'hours_le0_per_yr': float((t_st <= 0.0).sum() / rec.n_years)}}
+                                  'hours_le0_per_yr': float((t_st <= 0.0).sum() / rec.n_years),
+                                  'daily_mean_bias_k_by_month': {m: 0.5 * (tc['tmin_bias_k_by_month'][m] + tc['tmax_bias_k_by_month'][m])
+                                                                 for m in tc['tmin_bias_k_by_month']},
+                                  'air_frost_days_per_year': {'station_record': tc['air_frost_days_per_year']['station'],
+                                                              'input': frost_days_per_year(rec.t_air, rec.index),
+                                                              'graded': frost_days_per_year(t_st, rec.index),
+                                                              'uniform_3k': frost_days_per_year(rec.t_air - 3.0, rec.index)}}}
 
     def status(r, wp, kwh, scv, tgt, allow):
         worst = None
@@ -292,6 +317,11 @@ def thermal5c(key, rec, site):
             res['enclosures'][en] = r
         out[name] = res
     a0 = site['classes']['A']
+    out['day_boundary_scan_class_A'] = []
+    for h0 in (0, 6, 12, 18):
+        t_h, _ = station_corrected_air(rec, key, day_start_hour=h0)
+        st = status(replace(rec, t_air=t_h, soil={}), a0['pv_wp'], a0['battery_kwh'], sc5, *CLASSES['A'])
+        out['day_boundary_scan_class_A'].append({'day_start_hour_utc': h0, **{k: st[k] for k in ('years_over_target', 'max_lolp_pct', 'longest_h')}})
     out['uniform_scan_class_A'] = []
     for dt in UNIFORM_OFFSETS_K:
         st = status(replace(rec, t_air=np.ascontiguousarray(rec.t_air + dt), soil={}), a0['pv_wp'], a0['battery_kwh'], sc5, *CLASSES['A'])
@@ -361,6 +391,9 @@ def main(dataset, what, keys=None):
         t0 = time.time()
         site = json.loads((outdir / f'site_{key}.json').read_text())
         res = WHAT[what](key, rec, site)
+        if res is None:
+            print(f'[{key}] {what} skipped', flush=True)
+            continue
         if what == 'factorial':
             f = outdir / f'econ_{key}.json'
             E = json.loads(f.read_text())

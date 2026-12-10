@@ -31,7 +31,7 @@ file. The two share the load model, the PV chain and the cost basis.
   Eskdalemuir and lies within 0.5 K of the 1991–2020 station averages at the four city sites (an indicative
   comparison); at Lerwick it is about 3 K too warm on winter nights: a 3 K colder input adds under 1% to the cost of
   the re-sized designs under the 0 °C limit, and the 5 °C results for Lerwick are computed with the temperature
-  corrected against the station record (graded over the day), with the uniform 3 K as an upper bound.
+  corrected against the station record (graded over the day), with 3 K off every hour as a severe case.
 - **Satellite irradiance is optimistic in dull winter weeks.** Against one-minute measurements at the two UK
   stations of the Baseline Surface Radiation Network, the 5th percentile of ten-day winter irradiation in the array
   plane is overstated by 24% (Lerwick) and 40% (Camborne); a 15% margin on array

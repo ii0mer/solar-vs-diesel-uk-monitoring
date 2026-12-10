@@ -35,7 +35,27 @@
   },
   "mean_change_nov_mar_k": -1.7374667238858312,
   "mean_change_all_k": -0.7832411945140036,
-  "hours_le0_per_yr": 88.89473684210526
+  "hours_le0_per_yr": 88.89473684210526,
+  "daily_mean_bias_k_by_month": {
+   "1": 2.0100594227504245,
+   "2": 1.6358721156339124,
+   "3": 1.033030560271647,
+   "4": 0.406543859649123,
+   "5": -0.13651103565365041,
+   "6": -0.5272631578947371,
+   "7": -0.5511884550084887,
+   "8": -0.026714770797962584,
+   "9": 0.49292982456140366,
+   "10": 1.2593378607809844,
+   "11": 1.855140350877193,
+   "12": 2.1572665534804756
+  },
+  "air_frost_days_per_year": {
+   "station_record": 25.94736842105263,
+   "input": 0.5263157894736842,
+   "graded": 15.368421052631579,
+   "uniform_3k": 20.210526315789473
+  }
  },
  "record_temperature": {
   "central_design": {
@@ -349,6 +369,32 @@
    }
   }
  },
+ "day_boundary_scan_class_A": [
+  {
+   "day_start_hour_utc": 0,
+   "years_over_target": 3,
+   "max_lolp_pct": 2.374429223744292,
+   "longest_h": 125
+  },
+  {
+   "day_start_hour_utc": 6,
+   "years_over_target": 2,
+   "max_lolp_pct": 2.374429223744292,
+   "longest_h": 106
+  },
+  {
+   "day_start_hour_utc": 12,
+   "years_over_target": 3,
+   "max_lolp_pct": 2.4315068493150687,
+   "longest_h": 126
+  },
+  {
+   "day_start_hour_utc": 18,
+   "years_over_target": 3,
+   "max_lolp_pct": 2.3858447488584478,
+   "longest_h": 126
+  }
+ ],
  "uniform_scan_class_A": [
   {
    "air_offset_k": -1.5,
