@@ -1,0 +1,134 @@
+{
+ "monthly_2005_2023": {
+  "lerwick": {
+   "months_compared": 228,
+   "years": [
+    2005,
+    2023
+   ],
+   "pvgis_elevation_m": 0.0,
+   "air_frost_days_per_year": {
+    "pvgis": 0.5263157894736842,
+    "station": 25.94736842105263
+   },
+   "tmin_nov_mar": {
+    "pvgis": 5.647844023016382,
+    "station": 2.836842105263158,
+    "bias_k": 2.811001917753227
+   },
+   "tmax_nov_mar_bias_k": 0.6655456834522346,
+   "tmin_djf": {
+    "pvgis": 5.302836812554188,
+    "station": 2.324561403508772
+   },
+   "tmin_bias_k_by_month": {
+    "1": 2.971646859083192,
+    "2": 2.7429926108374385,
+    "3": 2.3013412563667233,
+    "4": 2.0422982456140355,
+    "5": 1.7476061120543294,
+    "6": 1.2484912280701752,
+    "7": 1.0740916808149406,
+    "8": 1.5500339558573855,
+    "9": 1.8172456140350874,
+    "10": 2.39044142614601,
+    "11": 2.8188421052631583,
+    "12": 3.22018675721562
+   },
+   "tmin_all_months_bias_k": 2.1604348209465076,
+   "pvgis_hours_le0_per_year": 6.052631578947368
+  },
+  "eskdalemuir": {
+   "months_compared": 228,
+   "years": [
+    2005,
+    2023
+   ],
+   "pvgis_elevation_m": 221.0,
+   "air_frost_days_per_year": {
+    "pvgis": 76.15789473684211,
+    "station": 79.89473684210526
+   },
+   "tmin_nov_mar": {
+    "pvgis": 0.5266138630781626,
+    "station": 0.49157894736842095,
+    "bias_k": 0.03503491570974154
+   },
+   "tmax_nov_mar_bias_k": -1.0731983771999518,
+   "tmin_djf": {
+    "pvgis": -0.09382560266071188,
+    "station": -0.07719298245614034
+   },
+   "tmin_bias_k_by_month": {
+    "1": -0.168081494057725,
+    "2": -0.04994879439979258,
+    "3": 0.016247877758913412,
+    "4": 0.24843859649122804,
+    "5": 0.326672325976231,
+    "6": 0.3903508771929823,
+    "7": 0.43057724957555155,
+    "8": 0.17855687606112056,
+    "9": 0.5446666666666665,
+    "10": 0.3705942275042445,
+    "11": 0.20882456140350888,
+    "12": 0.16813242784380303
+   },
+   "tmin_all_months_bias_k": 0.2220859498347277,
+   "pvgis_hours_le0_per_year": 771.578947368421
+  }
+ },
+ "normals": {
+  "southampton": {
+   "station": "Southampton, Mayflower Park",
+   "pvgis_elevation_m": 19.0,
+   "air_frost_days_per_year": {
+    "pvgis_2005_2023": 20.05263157894737,
+    "station_1991_2020": 26.12
+   },
+   "tmin_djf": {
+    "pvgis_2005_2023": 3.6998676925221097,
+    "station_1991_2020": 3.206666666666667
+   },
+   "pvgis_hours_le0_per_year": 161.26315789473685
+  },
+  "birmingham": {
+   "station": "Winterbourne, University of Birmingham",
+   "pvgis_elevation_m": 130.0,
+   "air_frost_days_per_year": {
+    "pvgis_2005_2023": 40.578947368421055,
+    "station_1991_2020": 41.66
+   },
+   "tmin_djf": {
+    "pvgis_2005_2023": 1.9611272373277924,
+    "station_1991_2020": 1.696666666666667
+   },
+   "pvgis_hours_le0_per_year": 392.2105263157895
+  },
+  "liverpool": {
+   "station": "Crosby",
+   "pvgis_elevation_m": 31.0,
+   "air_frost_days_per_year": {
+    "pvgis_2005_2023": 23.63157894736842,
+    "station_1991_2020": 28.42
+   },
+   "tmin_djf": {
+    "pvgis_2005_2023": 3.1296867107586004,
+    "station_1991_2020": 2.893333333333333
+   },
+   "pvgis_hours_le0_per_year": 199.21052631578948
+  },
+  "edinburgh": {
+   "station": "Edinburgh, Royal Botanic Garden No 2",
+   "pvgis_elevation_m": 65.0,
+   "air_frost_days_per_year": {
+    "pvgis_2005_2023": 41.1578947368421,
+    "station_1991_2020": 42.68
+   },
+   "tmin_djf": {
+    "pvgis_2005_2023": 1.6306125991435014,
+    "station_1991_2020": 1.6533333333333333
+   },
+   "pvgis_hours_le0_per_year": 375.2631578947368
+  }
+ }
+}

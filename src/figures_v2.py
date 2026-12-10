@@ -397,7 +397,7 @@ def graphical_abstract(d):
     # centre: price of the reliability classes
     over = {cn: [100.0 * (site[k]['classes'][cn]['npc_5pct'] / site[k]['tmy_designs']['1.0']['npc_5pct'] - 1.0)
                  for k in ORDER] for cn in 'ABCD'}
-    labels = ['A: 1% missed in one year', 'B: 1% met every year', 'C: 0.1% met every year', 'D: no outage at all']
+    labels = ['A: 1% missed in one year', 'B: 1% met every year', 'C: 0.1% met every year', 'D: no outage in the record']
     lo = [min(over[cn]) for cn in 'ABCD']
     hi = [max(over[cn]) for cn in 'ABCD']
     _rows(b, labels, lo, hi, [f'+{l:.0f}–{h:.0f}%' for l, h in zip(lo, hi)], [C_MULTI] * 4, 68.0)

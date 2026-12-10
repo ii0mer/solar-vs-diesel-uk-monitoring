@@ -253,11 +253,14 @@ def site_run(key, rec, dataset, n_boot=int(__import__('os').environ.get('N_BOOT'
         for cn in ('A', 'D'):
             tgt, allow = CLASSES[cn]
             # include the enclosure capital in the ranking (constant within an option)
-            ie, de = R.select_design(ge, tgt, allow, R.CHAINS)
+            # a design on the upper edge of the grid is not shown to be the cheapest: extend the grid there
+            de, n_ext = R.select_extending(rec, sce, pv_e, b_e, tgt, allow, R.CHAINS, g=ge)
             if de is None:
                 res[cn] = None
                 continue
             res[cn] = design_report(rec, de[0], de[1], sce, enclosure=capex, detail=False)
+            if n_ext:
+                res[cn]['grid_extensions'] = n_ext
         encl[en] = res
     S['enclosures'] = encl
     # central design re-evaluated with a +5 degC charge block (BMS default with margin)
@@ -273,7 +276,7 @@ def site_run(key, rec, dataset, n_boot=int(__import__('os').environ.get('N_BOOT'
     S['charge_block_5c_resized'] = {}
     for cn in ('A', 'D'):
         tgt, allow = CLASSES[cn]
-        i5, d5 = R.select_design(g5, tgt, allow, R.CHAINS)
+        d5, _ = R.select_extending(rec, sc5, pv_e, b_e, tgt, allow, R.CHAINS, g=g5)
         S['charge_block_5c_resized'][cn] = None if d5 is None else design_report(rec, d5[0], d5[1], sc5, detail=False)
     print(f'  [{key}] enclosures done {time.time()-t0:.0f}s', flush=True)
     S['runtime_s'] = time.time() - t0
@@ -323,18 +326,23 @@ def tilt():
     """Classes A and D with the array at latitude + 15 degrees (central scenario)."""
     out = {}
     recs = R.load_records('sarah3_tilt15')
+    recs0 = R.load_records('sarah3')
     for key, rec in recs.items():
         site = json.loads((R.RESULTS / 'sarah3' / f'site_{key}.json').read_text())
         pv_g, b_g = R.auto_grid(rec, R.CENTRAL, max_designs=2600)
         g = R.grid_eval(rec, R.CENTRAL, pv_g, b_g)
+        g0 = R.grid_eval(recs0[key], R.CENTRAL, pv_g, b_g)      # latitude tilt on the same grid
         res = {'dec_daily_kwh_per_kwp': {ch: float(rec.pv_kwp[ch][rec.index.month.values == 12].sum() / 1000.0 / rec.n_years / 31.0) for ch in R.CHAINS},
                'annual_kwh_per_kwp': {ch: float(rec.pv_kwp[ch].sum() / 1000.0 / rec.n_years) for ch in R.CHAINS}}
         for cn in ('A', 'D'):
             tgt, allow = CLASSES[cn]
             i, d = R.select_design(g, tgt, allow, R.CHAINS)
-            res[cn] = None if d is None else {'design': d, 'npc_5pct': npc(d[0], d[1], R.CENTRAL)[0],
-                                              'latitude_tilt_design': [site['classes'][cn]['pv_wp'], site['classes'][cn]['battery_kwh']],
-                                              'latitude_tilt_npc_5pct': site['classes'][cn]['npc_5pct']}
+            i0, d0 = R.select_design(g0, tgt, allow, R.CHAINS)
+            res[cn] = None if (d is None or d0 is None) else {
+                'design': d, 'npc_5pct': npc(d[0], d[1], R.CENTRAL)[0],
+                'latitude_tilt_design': d0, 'latitude_tilt_npc_5pct': npc(d0[0], d0[1], R.CENTRAL)[0],
+                'latitude_tilt_design_site_grid': [site['classes'][cn]['pv_wp'], site['classes'][cn]['battery_kwh']]}
+        res['grid_step'] = [float(pv_g[1] - pv_g[0]), float(b_g[1] - b_g[0])]
         out[rec.name] = res
         print(rec.name, res, flush=True)
     (R.RESULTS / 'tilt15.json').write_text(json.dumps(out, indent=1, default=_json))

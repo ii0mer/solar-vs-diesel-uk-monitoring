@@ -1,0 +1,65 @@
+{
+ "classA": {
+  "pv_wp": 1750.0,
+  "battery_kwh": 6.0,
+  "lcoe_nominal_5pct": 12.242170540932195,
+  "lcoe_delivered_5pct": 12.255400188481877,
+  "delivered_kwh_mean": 128.04476109174522,
+  "unserved_kwh_mean": 0.15523890825477338,
+  "chain": "pvgis"
+ },
+ "classB": {
+  "pv_wp": 2600.0,
+  "battery_kwh": 3.5,
+  "lcoe_nominal_5pct": 12.813127808521891,
+  "lcoe_delivered_5pct": 12.82658241069377,
+  "delivered_kwh_mean": 128.0562194844681,
+  "unserved_kwh_mean": 0.14378051553188698,
+  "chain": "pvgis"
+ },
+ "classC": {
+  "pv_wp": 2200.0,
+  "battery_kwh": 7.0,
+  "lcoe_nominal_5pct": 13.981307023122225,
+  "lcoe_delivered_5pct": 13.981322344390385,
+  "delivered_kwh_mean": 128.199744570991,
+  "unserved_kwh_mean": 0.000255429009001773,
+  "chain": "pvgis"
+ },
+ "classD": {
+  "pv_wp": 2250.0,
+  "battery_kwh": 7.0,
+  "lcoe_nominal_5pct": 14.105833566744119,
+  "lcoe_delivered_5pct": 14.105833566744119,
+  "delivered_kwh_mean": 128.2,
+  "unserved_kwh_mean": 0.0,
+  "chain": "study"
+ },
+ "tmy1.0": {
+  "pv_wp": 1900.0,
+  "battery_kwh": 3.75,
+  "lcoe_nominal_5pct": 11.22435559521364,
+  "lcoe_delivered_5pct": 11.257059342974808,
+  "delivered_kwh_mean": 127.79573679878915,
+  "unserved_kwh_mean": 0.4042632012108385,
+  "chain": "pvgis"
+ },
+ "tmy0.1": {
+  "pv_wp": 1750.0,
+  "battery_kwh": 6.0,
+  "lcoe_nominal_5pct": 12.242170540932195,
+  "lcoe_delivered_5pct": 12.255400188481877,
+  "delivered_kwh_mean": 128.04476109174522,
+  "unserved_kwh_mean": 0.15523890825477338,
+  "chain": "pvgis"
+ },
+ "tmy0.0": {
+  "pv_wp": 1800.0,
+  "battery_kwh": 6.0,
+  "lcoe_nominal_5pct": 12.366697084554088,
+  "lcoe_delivered_5pct": 12.377311136633121,
+  "delivered_kwh_mean": 128.07463632289412,
+  "unserved_kwh_mean": 0.1253636771058666,
+  "chain": "pvgis"
+ }
+}

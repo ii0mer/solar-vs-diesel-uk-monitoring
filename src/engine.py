@@ -24,7 +24,7 @@ irradiance, above-ground only). The electronics' dissipation enters only
 when the load is served, so an outage also removes the heat that would
 have warmed the enclosure.
 
-LFP temperature behaviour (Section S2.4 of the revised supplement):
+LFP temperature behaviour (Section S2.3 of the supplement):
     - charge power limit  P_c,max(T) = c_rate(T) * C_nom, with c_rate = 0
       at or below ``t_block`` and ``c_low`` up to ``t_full``;
     - accessible usable energy fraction f(T), piecewise linear through

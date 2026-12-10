@@ -1,0 +1,175 @@
+{
+ "grid": {
+  "pv": [
+   100.0,
+   2600.0,
+   50.0
+  ],
+  "battery": [
+   0.75,
+   8.5,
+   0.25
+  ],
+  "n_designs": 1632
+ },
+ "central": {
+  "air_offset_k": 0.0,
+  "dissipation_factor": 1.0,
+  "dissipated_w": 10.2,
+  "A": {
+   "central_design": {
+    "pv_wp": 1200.0,
+    "battery_kwh": 3.25,
+    "years_over_target": 1,
+    "max_lolp_pct": 1.2899543378995433,
+    "mean_lolp_pct": 0.19386201299340872,
+    "longest_h": 71,
+    "t_batt_le0_h_per_yr": 16.31578947368421,
+    "t_batt_min_c": -5.702420504099176,
+    "class_met": true
+   }
+  },
+  "D": {
+   "central_design": {
+    "pv_wp": 1400.0,
+    "battery_kwh": 3.5,
+    "years_over_target": 0,
+    "max_lolp_pct": 0.0,
+    "mean_lolp_pct": 0.0,
+    "longest_h": 0,
+    "t_batt_le0_h_per_yr": 14.105263157894736,
+    "t_batt_min_c": -5.623244818787331,
+    "class_met": true
+   }
+  }
+ },
+ "air_minus_3k": {
+  "air_offset_k": -3.0,
+  "dissipation_factor": 1.0,
+  "dissipated_w": 10.2,
+  "A": {
+   "central_design": {
+    "pv_wp": 1200.0,
+    "battery_kwh": 3.25,
+    "years_over_target": 5,
+    "max_lolp_pct": 6.723744292237443,
+    "mean_lolp_pct": 0.9031758601534152,
+    "longest_h": 508,
+    "t_batt_le0_h_per_yr": 101.05263157894737,
+    "t_batt_min_c": -14.835993251939948,
+    "class_met": false
+   },
+   "resized": {
+    "pv_wp": 1300.0,
+    "battery_kwh": 4.75,
+    "npc_5pct": 18698.003904069068,
+    "npc_change_pct": 12.82901253458597,
+    "grid_extensions": 0
+   }
+  },
+  "D": {
+   "central_design": {
+    "pv_wp": 1400.0,
+    "battery_kwh": 3.5,
+    "years_over_target": 4,
+    "max_lolp_pct": 6.449771689497717,
+    "mean_lolp_pct": 0.5665623280448294,
+    "longest_h": 494,
+    "t_batt_le0_h_per_yr": 84.36842105263158,
+    "t_batt_min_c": -14.785974373055385,
+    "class_met": false
+   },
+   "resized": {
+    "pv_wp": 1050.0,
+    "battery_kwh": 8.75,
+    "npc_5pct": 22042.395043066732,
+    "npc_change_pct": 24.173278774848672,
+    "grid_extensions": 1
+   }
+  }
+ },
+ "half_dissipation": {
+  "air_offset_k": 0.0,
+  "dissipation_factor": 0.5,
+  "dissipated_w": 5.1,
+  "A": {
+   "central_design": {
+    "pv_wp": 1200.0,
+    "battery_kwh": 3.25,
+    "years_over_target": 4,
+    "max_lolp_pct": 5.262557077625571,
+    "mean_lolp_pct": 0.5026261945754422,
+    "longest_h": 250,
+    "t_batt_le0_h_per_yr": 70.05263157894737,
+    "t_batt_min_c": -11.8359931344269,
+    "class_met": false
+   },
+   "resized": {
+    "pv_wp": 1250.0,
+    "battery_kwh": 3.25,
+    "npc_5pct": 16796.982226944943,
+    "npc_change_pct": 1.357713259154747,
+    "grid_extensions": 0
+   }
+  },
+  "D": {
+   "central_design": {
+    "pv_wp": 1400.0,
+    "battery_kwh": 3.5,
+    "years_over_target": 3,
+    "max_lolp_pct": 5.102739726027397,
+    "mean_lolp_pct": 0.30700933597561536,
+    "longest_h": 213,
+    "t_batt_le0_h_per_yr": 67.63157894736842,
+    "t_batt_min_c": -11.785972779863162,
+    "class_met": false
+   },
+   "resized": {
+    "pv_wp": 2150.0,
+    "battery_kwh": 5.75,
+    "npc_5pct": 23640.351688818486,
+    "npc_change_pct": 33.1751824089761,
+    "grid_extensions": 0
+   }
+  }
+ },
+ "air_minus_3k_half_dissipation": {
+  "air_offset_k": -3.0,
+  "dissipation_factor": 0.5,
+  "dissipated_w": 5.1,
+  "A": {
+   "central_design": {
+    "pv_wp": 1200.0,
+    "battery_kwh": 3.25,
+    "years_over_target": 10,
+    "max_lolp_pct": 10.079908675799087,
+    "mean_lolp_pct": 2.0292006965538705,
+    "longest_h": 640,
+    "t_batt_le0_h_per_yr": 482.0,
+    "t_batt_min_c": -16.008270729926405,
+    "class_met": false
+   },
+   "resized": {
+    "pv_wp": 1300.0,
+    "battery_kwh": 7.0,
+    "npc_5pct": 21212.036419755255,
+    "npc_change_pct": 27.999391559000664,
+    "grid_extensions": 0
+   }
+  },
+  "D": {
+   "central_design": {
+    "pv_wp": 1400.0,
+    "battery_kwh": 3.5,
+    "years_over_target": 10,
+    "max_lolp_pct": 9.714611872146119,
+    "mean_lolp_pct": 1.4460305359551284,
+    "longest_h": 620,
+    "t_batt_le0_h_per_yr": 460.5263157894737,
+    "t_batt_min_c": -15.891029003153108,
+    "class_met": false
+   },
+   "resized": null
+  }
+ }
+}

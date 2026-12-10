@@ -448,7 +448,7 @@
     1.0
    ],
    "battery_life_yr": [
-    8,
+    10,
     12,
     15
    ],
@@ -467,57 +467,67 @@
    ]
   },
   "n_runs": 108,
-  "grand_mean_lolp_pct": 0.3537486604125266,
+  "grand_mean_lolp_pct": 0.3355660389082401,
   "range_mean_lolp_pct": [
    0.09613073780341264,
    1.122086693641057
   ],
-  "share_of_runs_meeting_class_A": 0.23148148148148148,
+  "share_of_runs_meeting_class_A": 0.25925925925925924,
+  "share_meeting_class_A_by_irradiance_scale": {
+   "0.9": 0.0,
+   "1.0": 0.3055555555555556,
+   "1.1": 0.4722222222222222
+  },
+  "governing_year_by_battery_life": {
+   "10": 20,
+   "12": 24,
+   "15": 15
+  },
   "main_effects_pp": {
    "degradation_pct_yr": {
-    "0.3": -0.12021689509876732,
-    "0.5": -0.06409220486431072,
-    "1.0": 0.18430909996307776
+    "0.3": -0.10670711317361259,
+    "0.5": -0.05622333684071423,
+    "1.0": 0.1629304500143266
    },
    "battery_life_yr": {
-    "8": 0.038546427391404015,
-    "12": 0.038546427391404015,
-    "15": -0.0770928547828083
+    "10": 0.002181184382830992,
+    "12": 0.056729048895690526,
+    "15": -0.058910233278521795
    },
    "eol_soh": {
-    "0.7": 0.05252235633053537,
-    "0.8": -0.052522356330535536
+    "0.7": 0.051961393056183525,
+    "0.8": -0.05196139305618369
    },
    "irradiance_scale": {
-    "0.9": 0.21608336943586326,
-    "1.0": -0.04583372123185292,
-    "1.1": -0.17024964820401045
+    "0.9": 0.2050850936265428,
+    "1.0": -0.04332181992160222,
+    "1.1": -0.16176327370494067
    },
    "winter_offset_k": {
-    "-2.0": 0.004933531095915211,
-    "0.0": -0.004933531095915322
+    "-2.0": 0.004727847601943225,
+    "0.0": -0.004727847601943391
    }
   },
   "max_abs_interaction_pp": {
-   "degradation_pct_yr x battery_life_yr": 0.08886554445071404,
-   "degradation_pct_yr x eol_soh": 0.013910752259989168,
-   "degradation_pct_yr x irradiance_scale": 0.1310538555872538,
-   "degradation_pct_yr x winter_offset_k": 0.0012728604162134949,
-   "battery_life_yr x eol_soh": 0.005512202120080689,
-   "battery_life_yr x irradiance_scale": 0.05154967647317904,
-   "battery_life_yr x winter_offset_k": 0.00028955590896884154,
-   "eol_soh x irradiance_scale": 0.0211969669156854,
-   "eol_soh x winter_offset_k": 0.0008391953433112276,
-   "irradiance_scale x winter_offset_k": 0.001045456429122571
+   "degradation_pct_yr x battery_life_yr": 0.06748689450196277,
+   "degradation_pct_yr x eol_soh": 0.01459082105154208,
+   "degradation_pct_yr x irradiance_scale": 0.11740107408248879,
+   "degradation_pct_yr x winter_offset_k": 0.0012620381691170746,
+   "battery_life_yr x eol_soh": 0.004951238845728845,
+   "battery_life_yr x irradiance_scale": 0.04055140066385848,
+   "battery_life_yr x winter_offset_k": 0.0005561449424283937,
+   "eol_soh x irradiance_scale": 0.021687159989923988,
+   "eol_soh x winter_offset_k": 0.0005890068781339575,
+   "irradiance_scale x winter_offset_k": 0.0013955074833771342
   },
   "variance_share_main_effects": {
-   "degradation_pct_yr": 0.3042331070386945,
-   "battery_life_yr": 0.051632196023267594,
-   "eol_soh": 0.0479303654042274,
-   "irradiance_scale": 0.45045991596069174,
-   "winter_offset_k": 0.00042290038074671614
+   "degradation_pct_yr": 0.2815083932498024,
+   "battery_life_yr": 0.04585208354338558,
+   "eol_soh": 0.055487842406862053,
+   "irradiance_scale": 0.4802396472704246,
+   "winter_offset_k": 0.0004593706083078596
   },
-  "variance_share_interactions": 0.14532151519237202
+  "variance_share_interactions": 0.1364526629212175
  },
  "enclosures_charge_limit_5c": {
   "insulated_cabinet": {

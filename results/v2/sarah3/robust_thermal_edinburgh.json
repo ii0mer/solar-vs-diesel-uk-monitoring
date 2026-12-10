@@ -1,0 +1,181 @@
+{
+ "grid": {
+  "pv": [
+   100.0,
+   2100.0,
+   50.0
+  ],
+  "battery": [
+   0.75,
+   8.5,
+   0.25
+  ],
+  "n_designs": 1312
+ },
+ "central": {
+  "air_offset_k": 0.0,
+  "dissipation_factor": 1.0,
+  "dissipated_w": 10.2,
+  "A": {
+   "central_design": {
+    "pv_wp": 850.0,
+    "battery_kwh": 2.25,
+    "years_over_target": 1,
+    "max_lolp_pct": 5.148401826484019,
+    "mean_lolp_pct": 0.6011585592471335,
+    "longest_h": 163,
+    "t_batt_le0_h_per_yr": 18.94736842105263,
+    "t_batt_min_c": -9.124517387032313,
+    "class_met": true
+   }
+  },
+  "D": {
+   "central_design": {
+    "pv_wp": 850.0,
+    "battery_kwh": 5.5,
+    "years_over_target": 0,
+    "max_lolp_pct": 0.0,
+    "mean_lolp_pct": 0.0,
+    "longest_h": 0,
+    "t_batt_le0_h_per_yr": 1.736842105263158,
+    "t_batt_min_c": -1.389778161943369,
+    "class_met": true
+   }
+  }
+ },
+ "air_minus_3k": {
+  "air_offset_k": -3.0,
+  "dissipation_factor": 1.0,
+  "dissipated_w": 10.2,
+  "A": {
+   "central_design": {
+    "pv_wp": 850.0,
+    "battery_kwh": 2.25,
+    "years_over_target": 5,
+    "max_lolp_pct": 9.246575342465754,
+    "mean_lolp_pct": 1.2513231109062424,
+    "longest_h": 487,
+    "t_batt_le0_h_per_yr": 81.63157894736842,
+    "t_batt_min_c": -12.124689394534078,
+    "class_met": false
+   },
+   "resized": {
+    "pv_wp": 900.0,
+    "battery_kwh": 3.25,
+    "npc_5pct": 15221.982226944945,
+    "npc_change_pct": 9.671348264537416,
+    "grid_extensions": 0
+   }
+  },
+  "D": {
+   "central_design": {
+    "pv_wp": 850.0,
+    "battery_kwh": 5.5,
+    "years_over_target": 1,
+    "max_lolp_pct": 0.5821917808219178,
+    "mean_lolp_pct": 0.030641672674837778,
+    "longest_h": 27,
+    "t_batt_le0_h_per_yr": 13.31578947368421,
+    "t_batt_min_c": -4.48709436139833,
+    "class_met": false
+   },
+   "resized": {
+    "pv_wp": 850.0,
+    "battery_kwh": 6.0,
+    "npc_5pct": 18069.688635005838,
+    "npc_change_pct": 3.1904141512404616,
+    "grid_extensions": 0
+   }
+  }
+ },
+ "half_dissipation": {
+  "air_offset_k": 0.0,
+  "dissipation_factor": 0.5,
+  "dissipated_w": 5.1,
+  "A": {
+   "central_design": {
+    "pv_wp": 850.0,
+    "battery_kwh": 2.25,
+    "years_over_target": 2,
+    "max_lolp_pct": 6.632420091324201,
+    "mean_lolp_pct": 0.687085255619774,
+    "longest_h": 166,
+    "t_batt_le0_h_per_yr": 31.526315789473685,
+    "t_batt_min_c": -9.124584741550498,
+    "class_met": false
+   },
+   "resized": {
+    "pv_wp": 800.0,
+    "battery_kwh": 2.5,
+    "npc_5pct": 13933.971388382883,
+    "npc_change_pct": 0.39148686814232114,
+    "grid_extensions": 0
+   }
+  },
+  "D": {
+   "central_design": {
+    "pv_wp": 850.0,
+    "battery_kwh": 5.5,
+    "years_over_target": 1,
+    "max_lolp_pct": 0.6050228310502284,
+    "mean_lolp_pct": 0.03184330689738044,
+    "longest_h": 28,
+    "t_batt_le0_h_per_yr": 15.578947368421053,
+    "t_batt_min_c": -4.887094361398329,
+    "class_met": false
+   },
+   "resized": {
+    "pv_wp": 850.0,
+    "battery_kwh": 6.0,
+    "npc_5pct": 18069.688635005838,
+    "npc_change_pct": 3.1904141512404616,
+    "grid_extensions": 0
+   }
+  }
+ },
+ "air_minus_3k_half_dissipation": {
+  "air_offset_k": -3.0,
+  "dissipation_factor": 0.5,
+  "dissipated_w": 5.1,
+  "A": {
+   "central_design": {
+    "pv_wp": 850.0,
+    "battery_kwh": 2.25,
+    "years_over_target": 8,
+    "max_lolp_pct": 9.942922374429223,
+    "mean_lolp_pct": 2.010769072167656,
+    "longest_h": 671,
+    "t_batt_le0_h_per_yr": 228.05263157894737,
+    "t_batt_min_c": -12.124689394724003,
+    "class_met": false
+   },
+   "resized": {
+    "pv_wp": 850.0,
+    "battery_kwh": 6.0,
+    "npc_5pct": 18069.688635005838,
+    "npc_change_pct": 30.18850539803921,
+    "grid_extensions": 0
+   }
+  },
+  "D": {
+   "central_design": {
+    "pv_wp": 850.0,
+    "battery_kwh": 5.5,
+    "years_over_target": 3,
+    "max_lolp_pct": 6.963470319634703,
+    "mean_lolp_pct": 0.5719778899303053,
+    "longest_h": 494,
+    "t_batt_le0_h_per_yr": 143.94736842105263,
+    "t_batt_min_c": -11.042425690683482,
+    "class_met": false
+   },
+   "resized": {
+    "pv_wp": 1150.0,
+    "battery_kwh": 7.25,
+    "npc_5pct": 20816.373365942607,
+    "npc_change_pct": 18.87588281942607,
+    "grid_extensions": 0
+   }
+  }
+ }
+}

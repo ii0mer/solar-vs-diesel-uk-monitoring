@@ -85,8 +85,8 @@ def buried_alpha(key, rec, S):
 
 
 def resource_extra(key, rec):
-    """December and thirty-day winter yield of the record against the typical year, per kWp before the loss
-    chain, for each PV conversion model."""
+    """December and thirty-day winter yield of the record against the typical year, per kWp after the loss
+    chain and before ageing, for each PV conversion model."""
     trec = R.tmy_record(key, rec)
     res = {}
     for ch in R.CHAINS:
@@ -108,6 +108,7 @@ def resource_extra(key, rec):
                    'dec_max': float(dec_by_year.max()), 'dec_min_year': int(dec_by_year.idxmin()),
                    'dec_cv_pct': float(100 * dec_by_year.std(ddof=1) / dec_by_year.mean()),
                    'dec_min_over_median': float(dec_by_year.min() / dec_by_year.median()),
+                   'dec_over_june': float(dec.mean() / daily[daily.index.month == 6].mean()),
                    'tmy_dec': tdec, 'tmy_dec_over_median': float(tdec / dec_by_year.median()),
                    'decembers_below_tmy': int((dec_by_year < tdec).sum()), 'n_decembers': int(len(dec_by_year)),
                    'min30_record': float(min30.min()), 'min30_median_winter': float(min30.median()),

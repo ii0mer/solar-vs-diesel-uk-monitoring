@@ -528,6 +528,68 @@
      "min_margin_array_and_battery": 1.0,
      "min_margin_array_only": 1.0
     }
+   },
+   "design_rule_test_study_chain_only": {
+    "A": {
+     "design": [
+      1600.0,
+      3.5
+     ],
+     "cost_index": 18401.3191731323,
+     "measured_input_lolp_by_year": {
+      "2007": 0.136986301369863,
+      "2008": 0.7172131147540983,
+      "2014": 2.6027397260273974,
+      "2015": 1.552511415525114
+     },
+     "class_met_under_measured_input": false,
+     "min_margin_array_and_battery": 1.3
+    },
+    "B": {
+     "design": [
+      2250.0,
+      2.5
+     ],
+     "cost_index": 20208.971388382884,
+     "measured_input_lolp_by_year": {
+      "2007": 0.0,
+      "2008": 0.0,
+      "2014": 1.7579908675799085,
+      "2015": 0.8105022831050228
+     },
+     "class_met_under_measured_input": false,
+     "min_margin_array_and_battery": 1.2
+    },
+    "C": {
+     "design": [
+      1900.0,
+      6.0
+     ],
+     "cost_index": 22544.688635005838,
+     "measured_input_lolp_by_year": {
+      "2007": 0.0,
+      "2008": 0.0,
+      "2014": 0.6735159817351598,
+      "2015": 0.0
+     },
+     "class_met_under_measured_input": false,
+     "min_margin_array_and_battery": 1.1
+    },
+    "D": {
+     "design": [
+      1900.0,
+      6.0
+     ],
+     "cost_index": 22544.688635005838,
+     "measured_input_lolp_by_year": {
+      "2007": 0.0,
+      "2008": 0.0,
+      "2014": 0.6735159817351598,
+      "2015": 0.0
+     },
+     "class_met_under_measured_input": false,
+     "min_margin_array_and_battery": 1.1
+    }
    }
   }
  },
@@ -1116,6 +1178,80 @@
      "class_met_under_measured_input": true,
      "min_margin_array_and_battery": 1.0,
      "min_margin_array_only": 1.0
+    }
+   },
+   "design_rule_test_study_chain_only": {
+    "A": {
+     "design": [
+      600.0,
+      1.5
+     ],
+     "cost_index": 11666.623603633467,
+     "measured_input_lolp_by_year": {
+      "2005": 0.4337899543378996,
+      "2007": 0.2625570776255708,
+      "2009": 0.0,
+      "2013": 1.2442922374429224,
+      "2014": 0.9018264840182649,
+      "2015": 3.2077625570776256,
+      "2016": 0.5122950819672131
+     },
+     "class_met_under_measured_input": false,
+     "min_margin_array_and_battery": 1.3
+    },
+    "B": {
+     "design": [
+      600.0,
+      1.5
+     ],
+     "cost_index": 11666.623603633467,
+     "measured_input_lolp_by_year": {
+      "2005": 0.4337899543378996,
+      "2007": 0.2625570776255708,
+      "2009": 0.0,
+      "2013": 1.2442922374429224,
+      "2014": 0.9018264840182649,
+      "2015": 3.2077625570776256,
+      "2016": 0.5122950819672131
+     },
+     "class_met_under_measured_input": false,
+     "min_margin_array_and_battery": 1.3
+    },
+    "C": {
+     "design": [
+      750.0,
+      3.0
+     ],
+     "cost_index": 14017.645280757592,
+     "measured_input_lolp_by_year": {
+      "2005": 0.0,
+      "2007": 0.12557077625570776,
+      "2009": 0.0,
+      "2013": 0.0,
+      "2014": 0.0,
+      "2015": 0.05707762557077625,
+      "2016": 0.0
+     },
+     "class_met_under_measured_input": false,
+     "min_margin_array_and_battery": 1.05
+    },
+    "D": {
+     "design": [
+      750.0,
+      3.0
+     ],
+     "cost_index": 14017.645280757592,
+     "measured_input_lolp_by_year": {
+      "2005": 0.0,
+      "2007": 0.12557077625570776,
+      "2009": 0.0,
+      "2013": 0.0,
+      "2014": 0.0,
+      "2015": 0.05707762557077625,
+      "2016": 0.0
+     },
+     "class_met_under_measured_input": false,
+     "min_margin_array_and_battery": 1.05
     }
    }
   }

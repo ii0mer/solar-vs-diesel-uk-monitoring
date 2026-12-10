@@ -1,0 +1,98 @@
+{
+ "classB_study_b5": {
+  "p_exceed_1": 0.0016666666666666668,
+  "p_exceed_0": 0.05466666666666667,
+  "p_exceed_0.1": 0.04133333333333333,
+  "mean_lolp_pct": 0.016879756468797566,
+  "return_period_1pct_years": 600.0,
+  "return_period_any_outage_years": 18.29268292682927
+ },
+ "classB_study_b20": {
+  "p_exceed_1": 0.0016666666666666668,
+  "p_exceed_0": 0.04933333333333333,
+  "p_exceed_0.1": 0.029,
+  "mean_lolp_pct": 0.011879756468797565,
+  "return_period_1pct_years": 600.0,
+  "return_period_any_outage_years": 20.27027027027027
+ },
+ "classB_pvgis_b5": {
+  "p_exceed_1": 0.035333333333333335,
+  "p_exceed_0": 0.33066666666666666,
+  "p_exceed_0.1": 0.2763333333333333,
+  "mean_lolp_pct": 0.15289954337899545,
+  "return_period_1pct_years": 28.30188679245283,
+  "return_period_any_outage_years": 3.024193548387097
+ },
+ "classB_pvgis_b20": {
+  "p_exceed_1": 0.034,
+  "p_exceed_0": 0.426,
+  "p_exceed_0.1": 0.387,
+  "mean_lolp_pct": 0.18909817351598174,
+  "return_period_1pct_years": 29.41176470588235,
+  "return_period_any_outage_years": 2.347417840375587
+ },
+ "classC_study_b5": {
+  "p_exceed_1": 0.0003333333333333333,
+  "p_exceed_0": 0.001,
+  "p_exceed_0.1": 0.001,
+  "mean_lolp_pct": 0.0009703196347031963,
+  "return_period_1pct_years": 3000.0,
+  "return_period_any_outage_years": 1000.0
+ },
+ "classC_study_b20": {
+  "p_exceed_1": 0.0,
+  "p_exceed_0": 0.0003333333333333333,
+  "p_exceed_0.1": 0.0,
+  "mean_lolp_pct": 2.6636225266362256e-05,
+  "return_period_1pct_years": null,
+  "return_period_any_outage_years": 3000.0
+ },
+ "classC_pvgis_b5": {
+  "p_exceed_1": 0.003,
+  "p_exceed_0": 0.02,
+  "p_exceed_0.1": 0.017666666666666667,
+  "mean_lolp_pct": 0.011445966514459666,
+  "return_period_1pct_years": 333.3333333333333,
+  "return_period_any_outage_years": 50.0
+ },
+ "classC_pvgis_b20": {
+  "p_exceed_1": 0.0023333333333333335,
+  "p_exceed_0": 0.019666666666666666,
+  "p_exceed_0.1": 0.018333333333333333,
+  "mean_lolp_pct": 0.009832572298325723,
+  "return_period_1pct_years": 428.57142857142856,
+  "return_period_any_outage_years": 50.847457627118644
+ },
+ "classD_study_b5": {
+  "p_exceed_1": 0.0003333333333333333,
+  "p_exceed_0": 0.001,
+  "p_exceed_0.1": 0.001,
+  "mean_lolp_pct": 0.0008980213089802131,
+  "return_period_1pct_years": 3000.0,
+  "return_period_any_outage_years": 1000.0
+ },
+ "classD_study_b20": {
+  "p_exceed_1": 0.0,
+  "p_exceed_0": 0.0,
+  "p_exceed_0.1": 0.0,
+  "mean_lolp_pct": 0.0,
+  "return_period_1pct_years": null,
+  "return_period_any_outage_years": null
+ },
+ "classD_pvgis_b5": {
+  "p_exceed_1": 0.002,
+  "p_exceed_0": 0.018,
+  "p_exceed_0.1": 0.015,
+  "mean_lolp_pct": 0.009821156773211569,
+  "return_period_1pct_years": 500.0,
+  "return_period_any_outage_years": 55.55555555555556
+ },
+ "classD_pvgis_b20": {
+  "p_exceed_1": 0.002,
+  "p_exceed_0": 0.018,
+  "p_exceed_0.1": 0.012666666666666666,
+  "mean_lolp_pct": 0.0069558599695586,
+  "return_period_1pct_years": 500.0,
+  "return_period_any_outage_years": 55.55555555555556
+ }
+}

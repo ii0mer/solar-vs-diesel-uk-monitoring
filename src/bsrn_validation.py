@@ -255,6 +255,30 @@ def end_to_end(key: str, meas: pd.DataFrame, years=range(2005, 2017)) -> dict:
         r['min_margin_array_only'] = found
         rule[cn] = r
     out['design_rule_test'] = rule
+    # ---- the same record and classes with the designs selected under the study chain alone:
+    #      what the requirement to pass under both chains adds under measured input
+    one = {}
+    for cn, (tgt, allow) in CLASSES.items():
+        i, dsg = R.select_design(g19, tgt, allow, ('study',))
+        if dsg is None:
+            one[cn] = None
+            continue
+        r = {'design': dsg, 'cost_index': float(g19['cost'][i])}
+        o = R.run(rec_meas, 'study', dsg[0], dsg[1], sc)
+        lol = R.annual_metrics(rec_meas, o, sc.load_w)['lolp_pct'][gi]
+        r['measured_input_lolp_by_year'] = {int(y): float(v) for y, v in zip(good, lol)}
+        allow_m = 1 if (cn == 'A' and len(good) >= 10) else 0
+        r['class_met_under_measured_input'] = bool((lol > tgt + 1e-12).sum() <= allow_m)
+        found = None
+        for mlt in np.arange(1.0, 2.501, 0.05):
+            o = R.run(rec_meas, 'study', dsg[0] * mlt, dsg[1] * mlt, sc)
+            l2 = R.annual_metrics(rec_meas, o, sc.load_w)['lolp_pct'][gi]
+            if (l2 > tgt + 1e-12).sum() <= allow_m:
+                found = float(round(mlt, 2))
+                break
+        r['min_margin_array_and_battery'] = found
+        one[cn] = r
+    out['design_rule_test_study_chain_only'] = one
     return out
 
 

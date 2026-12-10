@@ -11,7 +11,7 @@ same discounted-cash-flow conventions as the PV-LFP system (economics.py).
                       original submission) under three attendance regimes
 
 Parameter values: PARAMS below; sources and the status of each value
-(datasheet, retail price, or assumption) are given in Section S2.6 of the
+(datasheet, retail price, or assumption) are given in Section S2.5 of the
 revised supplement.
 """
 from __future__ import annotations
@@ -40,8 +40,8 @@ PARAMS = {
     'dmfc_min_run_h': 1,
     # --- diesel set as backup (same set and fuel curve as A2)
     'genset_capex_gbp': 2200.0 + 250.0,      # set + autostart controller (as A2)
-    'genset_tank_gbp': 150.0,                # assumption
-    'genset_enclosure_install_gbp': 800.0 + 300.0,   # as A2
+    'genset_tank_gbp': 150.0,                # assumption: small tank (the benchmark carries a 200 L bunded tank at 350)
+    'genset_enclosure_install_gbp': 800.0 + 300.0,   # housing as the benchmark; installation 300 beside the PV works (benchmark 500)
     'genset_backup_w': 480.0,                # 30% load, as A2
     'genset_l_per_h': 0.08415 * 1.6 + 0.246 * 0.48,
     'genset_min_run_h': 2,

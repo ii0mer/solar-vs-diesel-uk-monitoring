@@ -61,7 +61,7 @@ def factorial(rec, wp, kwh, sc):
     resource and winter-temperature factors (both chains)."""
     levels = {
         'degradation_pct_yr': (0.3, 0.5, 1.0),
-        'battery_life_yr': (8, 12, 15),
+        'battery_life_yr': (10, 12, 15),   # governing years 20, 24 and 15 (lives of 8 and 12 years share year 24)
         'eol_soh': (0.7, 0.8),
         'irradiance_scale': (0.9, 1.0, 1.1),
         'winter_offset_k': (-2.0, 0.0),
@@ -97,6 +97,10 @@ def factorial(rec, wp, kwh, sc):
     return {'levels': levels, 'n_runs': len(rows), 'grand_mean_lolp_pct': float(grand),
             'range_mean_lolp_pct': [float(df[y].min()), float(df[y].max())],
             'share_of_runs_meeting_class_A': float((df['years_ok'] >= rec.n_years - 1).mean()),
+            'share_meeting_class_A_by_irradiance_scale': {str(s): float((df[df['irradiance_scale'] == s]['years_ok'] >= rec.n_years - 1).mean())
+                                                          for s in levels['irradiance_scale']},
+            'governing_year_by_battery_life': {str(L): replace(sc, chem=replace(sc.chem, life_years=L)).governing_state()[2]
+                                               for L in levels['battery_life_yr']},
             'main_effects_pp': main, 'max_abs_interaction_pp': inter,
             'variance_share_main_effects': {f: v / ss_tot for f, v in ss_main.items()},
             'variance_share_interactions': float(1.0 - sum(ss_main.values()) / ss_tot)}
@@ -222,7 +226,7 @@ def site_econ(key, rec, site):
         res = {'enclosure_capex_gbp': capex}
         for cn in ('A', 'D'):
             tgt, allow = CLASSES[cn]
-            ie, de = R.select_design(ge, tgt, allow, R.CHAINS)
+            de, _ = R.select_extending(rec, sce, pv_e, b_e, tgt, allow, R.CHAINS, g=ge)
             res[cn] = None if de is None else design_report(rec, de[0], de[1], sce, enclosure=capex, detail=False)
         e5[en] = res
     E['enclosures_charge_limit_5c'] = e5

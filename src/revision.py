@@ -65,7 +65,7 @@ class Thermal:
 
 @dataclass(frozen=True)
 class Chemistry:
-    """Battery chemistry. Defaults: LFP (Section S2.4)."""
+    """Battery chemistry. Defaults: LFP (Section S2.3 of the supplement)."""
     name: str = 'LFP'
     round_trip_eff: float = 0.92
     max_dod: float = 0.80
@@ -419,6 +419,31 @@ def select_design(g: dict, target_pct=1.0, allowance=1, chains=CHAINS,
         return None, None
     i = idx[np.argmin(g['cost'][idx])]
     return int(i), g['designs'][i]
+
+
+def select_extending(rec: Record, sc: Scenario, pv_grid, battery_grid, target_pct=1.0, allowance=1,
+                     chains=CHAINS, g: dict | None = None, max_rounds: int = 4):
+    """``select_design`` on ``pv_grid`` x ``battery_grid``; while the cheapest
+    design lies on the upper edge of the grid (largest array or largest
+    battery), the grid is extended by half its span in that direction, with
+    the same steps, and the search is repeated, so that the design returned
+    is interior. Returns (design or None, number of extensions)."""
+    pv = np.asarray(pv_grid, dtype=float)
+    bat = np.asarray(battery_grid, dtype=float)
+    g = grid_eval(rec, sc, pv, bat, chains=chains) if g is None else g
+    _, d = select_design(g, target_pct, allowance, chains)
+    n_ext = 0
+    while d is not None and n_ext < max_rounds and (d[0] >= pv[-1] - 1e-9 or d[1] >= bat[-1] - 1e-9):
+        if d[0] >= pv[-1] - 1e-9:
+            step = pv[1] - pv[0]
+            pv = np.arange(pv[0], pv[0] + (pv[-1] - pv[0]) * 1.5 + step / 2, step)
+        if d[1] >= bat[-1] - 1e-9:
+            step = bat[1] - bat[0]
+            bat = np.arange(bat[0], bat[0] + (bat[-1] - bat[0]) * 1.5 + step / 2, step)
+        g = grid_eval(rec, sc, pv, bat, chains=chains)
+        _, d = select_design(g, target_pct, allowance, chains)
+        n_ext += 1
+    return d, n_ext
 
 
 def tmy_design_on_grid(rec_tmy_pv: dict, sc: Scenario, pv_grid=PV_GRID, battery_grid=BATTERY_GRID):

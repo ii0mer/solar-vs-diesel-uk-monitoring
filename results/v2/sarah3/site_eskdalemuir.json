@@ -2723,15 +2723,15 @@
     "binding_chain": "pvgis"
    },
    "D": {
-    "pv_wp": 1700.0,
-    "battery_kwh": 13.25,
-    "npc_5pct": 29745.460074439106,
-    "lcoe_5pct": 16.46266369561296,
-    "npc_8pct": 26529.81747647587,
-    "lcoe_8pct": 19.385966534070416,
-    "pv_wp_per_w": 116.12021857923497,
-    "battery_wh_per_w": 905.0546448087431,
-    "autonomy_days_new": 30.16848816029144,
+    "pv_wp": 800.0,
+    "battery_kwh": 16.25,
+    "npc_5pct": 29047.503428687352,
+    "lcoe_5pct": 16.076378679197866,
+    "npc_8pct": 25463.84051101758,
+    "lcoe_8pct": 18.60703189583598,
+    "pv_wp_per_w": 54.6448087431694,
+    "battery_wh_per_w": 1109.9726775956283,
+    "autonomy_days_new": 36.99908925318761,
     "study": {
      "years_ok": 19,
      "n_years": 19,
@@ -2751,7 +2751,7 @@
      "t_batt_le0_h_per_yr": 771.578947368421,
      "t_batt_lt10_h_per_yr": 5739.315789473684,
      "t_batt_gt40_h_per_yr": 0.0,
-     "curtailed_kwh_per_yr": 1108.778420543899,
+     "curtailed_kwh_per_yr": 448.50544292325196,
      "heater_kwh_per_yr": 0.0
     },
     "pvgis": {
@@ -2773,10 +2773,11 @@
      "t_batt_le0_h_per_yr": 771.578947368421,
      "t_batt_lt10_h_per_yr": 5739.315789473684,
      "t_batt_gt40_h_per_yr": 0.0,
-     "curtailed_kwh_per_yr": 1061.7488364419862,
+     "curtailed_kwh_per_yr": 426.21164114590715,
      "heater_kwh_per_yr": 0.0
     },
-    "binding_chain": "study"
+    "binding_chain": "study",
+    "grid_extensions": 1
    }
   },
   "uninsulated_cabinet": {
@@ -3468,5 +3469,5 @@
    "binding_chain": "study"
   }
  },
- "runtime_s": 262.99749541282654
+ "runtime_s": 291.2516858577728
 }
