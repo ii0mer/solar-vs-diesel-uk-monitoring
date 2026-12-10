@@ -30,7 +30,8 @@ file. The two share the load model, the PV chain and the cost basis.
   33% more. The PVGIS air temperature agrees with the Met Office station record at
   Eskdalemuir and lies within 0.5 K of the 1991–2020 station averages at the four city sites (an indicative
   comparison); at Lerwick it is about 3 K too warm on winter nights: a 3 K colder input adds under 1% to the cost of
-  the re-sized designs under the 0 °C limit, and the 5 °C results for Lerwick are computed with the colder input.
+  the re-sized designs under the 0 °C limit, and the 5 °C results for Lerwick are computed with the temperature
+  corrected against the station record (graded over the day), with the uniform 3 K as an upper bound.
 - **Satellite irradiance is optimistic in dull winter weeks.** Against one-minute measurements at the two UK
   stations of the Baseline Surface Radiation Network, the 5th percentile of ten-day winter irradiation in the array
   plane is overstated by 24% (Lerwick) and 40% (Camborne); a 15% margin on array
@@ -71,8 +72,8 @@ python -m src.revision_run bridge           # from the rule of the original subm
 python -m src.revision_run tilt             # array tilted 15 degrees steeper
 python -m src.revision_extra sarah3         # sizing margins, soil diffusivity, winter resource, soil check
 for w in boot lcoe cash thermal noheater factorial grids; do python -m src.revision_robust sarah3 $w; done   # robustness runs
-python -m src.revision_robust sarah3 thermal5c lerwick   # 5 degC charge limit with air 3 K colder (Lerwick)
 python -m src.temperature_check             # PVGIS air temperature against Met Office station records
+python -m src.revision_robust sarah3 thermal5c lerwick   # 5 degC charge limit with the station-corrected temperature
 python -m src.bsrn_validation <dir>         # test against measurements (needs the BSRN files, see below)
 python -m src.figdata_v2 <dir>
 python -m src.figures_v2                    # Figures 1-5 and the graphical abstract -> figures/v2/

@@ -15,9 +15,10 @@ what:
            less heat dissipated in the enclosure: the central designs
            re-evaluated, and the designs re-sized on the site grid;
   thermal5c classes A and D under a 5 degC charge limit with the air
-           temperature 3 K colder (the winter-night bias of the reanalysis
-           temperature found at Lerwick): the central designs re-evaluated
-           and the three enclosure options re-sized;
+           temperature corrected for its bias against the station record
+           (graded over the day; and, as an upper bound, 3 K colder in every
+           hour): the central designs re-evaluated and the three enclosure
+           options re-sized. Needs results/v2/temperature_check.json;
   noheater classes A and D without the 3 W ancillary allowance of the
            design load (Table S2 of the supplement), in the insulated
            cabinet and buried;
@@ -191,63 +192,110 @@ ANCILLARY_NOMINAL_W = 3.0                   # ancillary allowance of Table S2, b
 ANCILLARY_W = ANCILLARY_NOMINAL_W * 1.2     # its share of the 14.64 W design load
 
 
-def thermal5c(key, rec, site, air_offset_k=-3.0):
+def graded_correction(t_air, index, bias_min_by_month, bias_max_by_month):
+    """Remove a bias of the daily minimum and of the daily maximum from an
+    hourly temperature series: on each day the minimum is lowered by the
+    bias of the minimum for its calendar month, the maximum by that of the
+    maximum, and the hours between in proportion to their place in the
+    day's range. Biases are series minus reference, in K, keyed by month."""
+    import pandas as pd
+    t = pd.Series(np.asarray(t_air, dtype=float), index=index)
+    g = t.groupby(index.floor('D'))
+    tmin, tmax = g.transform('min').values, g.transform('max').values
+    rng = tmax - tmin
+    w = np.where(rng > 1e-9, (tmax - t.values) / np.where(rng > 1e-9, rng, 1.0), 0.5)     # 1 at the daily minimum
+    mo = index.month.values
+    bmn = np.array([bias_min_by_month[str(m)] if str(m) in bias_min_by_month else bias_min_by_month[int(m)] for m in mo])
+    bmx = np.array([bias_max_by_month[str(m)] if str(m) in bias_max_by_month else bias_max_by_month[int(m)] for m in mo])
+    return np.ascontiguousarray(t.values - (bmx + (bmn - bmx) * w))
+
+
+def station_corrected_air(rec, key):
+    """Hourly air temperature of a record with the bias against the station
+    record removed (results/v2/temperature_check.json), by calendar month
+    and graded over the day (``graded_correction``)."""
+    tc = json.loads((R.RESULTS / 'temperature_check.json').read_text())['monthly_2005_2023'][key]
+    return graded_correction(rec.t_air, rec.index, tc['tmin_bias_k_by_month'], tc['tmax_bias_k_by_month']), tc
+
+
+UNIFORM_OFFSETS_K = (-1.5, -2.0, -2.5, -2.75, -3.0)
+
+
+def thermal5c(key, rec, site):
     """Classes A and D under a 5 degC charge limit with the air temperature
-    ``air_offset_k`` colder in every hour: the central designs re-evaluated
-    (and, as a check on the stored results, also without the offset), and the
-    three enclosure options of the 5 degC analysis re-sized on the enclosure
-    grid of the site."""
+    corrected for its bias against the station record. Two corrections:
+    ``station`` (graded over the day, by calendar month; the central case)
+    and ``uniform_3k`` (3 K off every hour: the bias of the winter daily
+    minimum applied to all hours, an upper bound). For each: the central
+    designs re-evaluated, and the three enclosure options of the 5 degC
+    analysis re-sized on the enclosure grid of the site, with the
+    reliability of the re-sized designs. ``uniform_scan`` shows how the
+    class A central design responds to the size of a uniform offset."""
     sc = R.CENTRAL
     sc5 = replace(sc, chem=replace(sc.chem, t_block_c=5.0, t_full_c=10.0))
     g = site['grid']
     step = site.get('enclosure_grid_step', [50.0, 0.25])
     pv_e = np.arange(g['pv'][0], g['pv'][1] * 1.5 + 1, step[0])
     b_e = np.arange(g['battery'][0], g['battery'][1] * 1.6 + 0.01, step[1])
-    recv = replace(rec, t_air=np.ascontiguousarray(rec.t_air + air_offset_k), soil={})
-    out = {'air_offset_k': air_offset_k, 'charge_block_c': 5.0, 'grid_step': [float(step[0]), float(step[1])]}
+    t_st, tc = station_corrected_air(rec, key)
+    recs = {'station': replace(rec, t_air=t_st, soil={}),
+            'uniform_3k': replace(rec, t_air=np.ascontiguousarray(rec.t_air - 3.0), soil={})}
+    winter = np.isin(rec.index.month.values, (11, 12, 1, 2, 3))
+    out = {'charge_block_c': 5.0, 'grid_step': [float(step[0]), float(step[1])],
+           'station_correction': {'tmin_bias_k_by_month': tc['tmin_bias_k_by_month'], 'tmax_bias_k_by_month': tc['tmax_bias_k_by_month'],
+                                  'mean_change_nov_mar_k': float((t_st - rec.t_air)[winter].mean()),
+                                  'mean_change_all_k': float((t_st - rec.t_air).mean()),
+                                  'hours_le0_per_yr': float((t_st <= 0.0).sum() / rec.n_years)}}
 
-    def status(r, d0, scv, tgt, allow):
+    def status(r, wp, kwh, scv, tgt, allow):
         worst = None
         for ch in R.CHAINS:
-            o = R.run(r, ch, d0['pv_wp'], d0['battery_kwh'], scv)
+            o = R.run(r, ch, wp, kwh, scv)
             m = R.annual_metrics(r, o, sc.load_w)
-            s = {'years_over_target': int((m['lolp_pct'] > tgt + 1e-12).sum()), 'max_lolp_pct': float(m['lolp_pct'].max()),
+            s = {'years_over_target': int((m['lolp_pct'] > tgt + 1e-12).sum()), 'years_over_1pct': int((m['lolp_pct'] > 1.0 + 1e-12).sum()),
+                 'max_lolp_pct': float(m['lolp_pct'].max()),
                  'mean_lolp_pct': float(m['lolp_pct'].mean()), 'longest_h': int(m['longest_overall_h']),
                  't_batt_le5_h_per_yr': float((o[3] <= 5.0).sum() / rec.n_years), 't_batt_min_c': float(o[3].min()),
                  'chain': ch}
             if worst is None or (s['years_over_target'], s['max_lolp_pct']) > (worst['years_over_target'], worst['max_lolp_pct']):
                 worst = s
-        return {'pv_wp': d0['pv_wp'], 'battery_kwh': d0['battery_kwh'], **worst,
-                'class_met': bool(worst['years_over_target'] <= allow)}
+        return {'pv_wp': wp, 'battery_kwh': kwh, **worst, 'class_met': bool(worst['years_over_target'] <= allow)}
 
-    same = {}
-    for cn in ('A', 'D'):
-        tgt, allow = CLASSES[cn]
-        d0 = site['classes'][cn]
-        same[cn] = {'record_temperature': status(rec, d0, sc5, tgt, allow),
-                    'air_offset': status(recv, d0, sc5, tgt, allow),
-                    'air_offset_0c_limit': status(recv, d0, sc, tgt, allow)}
-    out['central_design'] = same
     opts = {'insulated_cabinet': (R.Thermal(), 250.0),
             'insulated_self_heating': (R.Thermal(heater_w=20.0, heater_on_c=8.0, heater_off_c=11.0), 350.0),
             'buried': (R.Thermal(mode='buried'), 650.0)}
-    res = {}
-    for en, (th, capex) in opts.items():
-        sce = replace(sc5, thermal=th)
-        ge = R.grid_eval(recv, sce, pv_e, b_e)
-        r = {'enclosure_capex_gbp': capex}
+    out['record_temperature'] = {'central_design': {cn: status(rec, site['classes'][cn]['pv_wp'], site['classes'][cn]['battery_kwh'], sc5, *CLASSES[cn])
+                                                   for cn in ('A', 'D')}}
+    for name, recv in recs.items():
+        res = {'central_design': {}, 'central_design_0c_limit': {}, 'enclosures': {}}
         for cn in ('A', 'D'):
-            tgt, allow = CLASSES[cn]
-            d, n_ext = R.select_extending(recv, sce, pv_e, b_e, tgt, allow, R.CHAINS, g=ge)
-            if d is None:
-                r[cn] = None
-                continue
-            n5 = C.solar_npc(d[0], d[1], sce, 0.05, capex)[0]
-            ref = site['classes'][cn]['npc_5pct']
-            r[cn] = {'pv_wp': d[0], 'battery_kwh': d[1], 'npc_5pct': n5, 'reference_npc_5pct': ref,
-                     'npc_change_pct': (n5 / ref - 1.0) * 100.0, 'grid_extensions': n_ext}
-        res[en] = r
-    out['enclosures'] = res
+            d0 = site['classes'][cn]
+            res['central_design'][cn] = status(recv, d0['pv_wp'], d0['battery_kwh'], sc5, *CLASSES[cn])
+            res['central_design_0c_limit'][cn] = status(recv, d0['pv_wp'], d0['battery_kwh'], sc, *CLASSES[cn])
+        for en, (th, capex) in opts.items():
+            sce = replace(sc5, thermal=th)
+            ge = R.grid_eval(recv, sce, pv_e, b_e)
+            r = {'enclosure_capex_gbp': capex}
+            for cn in ('A', 'D'):
+                tgt, allow = CLASSES[cn]
+                d, n_ext = R.select_extending(recv, sce, pv_e, b_e, tgt, allow, R.CHAINS, g=ge)
+                if d is None:
+                    r[cn] = None
+                    continue
+                n5 = C.solar_npc(d[0], d[1], sce, 0.05, capex)[0]
+                ref = site['classes'][cn]['npc_5pct']
+                st = status(recv, d[0], d[1], sce, tgt, allow)
+                r[cn] = {'pv_wp': d[0], 'battery_kwh': d[1], 'npc_5pct': n5, 'reference_npc_5pct': ref,
+                         'npc_change_pct': (n5 / ref - 1.0) * 100.0, 'grid_extensions': n_ext,
+                         'years_over_1pct': st['years_over_1pct'], 'max_lolp_pct': st['max_lolp_pct'], 'longest_h': st['longest_h'],
+                         't_batt_le5_h_per_yr': st['t_batt_le5_h_per_yr']}
+            res['enclosures'][en] = r
+        out[name] = res
+    a0 = site['classes']['A']
+    out['uniform_scan_class_A'] = []
+    for dt in UNIFORM_OFFSETS_K:
+        st = status(replace(rec, t_air=np.ascontiguousarray(rec.t_air + dt), soil={}), a0['pv_wp'], a0['battery_kwh'], sc5, *CLASSES['A'])
+        out['uniform_scan_class_A'].append({'air_offset_k': dt, **{k: st[k] for k in ('years_over_target', 'max_lolp_pct', 'longest_h', 't_batt_le5_h_per_yr')}})
     return out
 
 

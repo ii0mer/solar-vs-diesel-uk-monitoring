@@ -96,3 +96,21 @@ def test_no_selected_design_on_grid_edge():
         g = s['grid']
         for cn, d in s['classes'].items():
             assert d['pv_wp'] < g['pv'][1] and d['battery_kwh'] < g['battery'][1], (f.name, cn)
+
+
+def test_graded_correction_moves_daily_extremes_by_their_bias():
+    import pandas as pd
+    from src.revision_robust import graded_correction
+    idx = pd.date_range('2005-01-01', periods=24 * 59, freq='h', tz='UTC')            # January and February
+    t = 5.0 + 3.0 * np.sin(2 * np.pi * (idx.hour.values - 9) / 24.0) + 0.01 * np.arange(len(idx)) / 24.0
+    bmin = {str(m): 0.0 for m in range(1, 13)}; bmax = dict(bmin)
+    bmin['1'], bmax['1'] = 3.0, 1.0                                                   # January only
+    c = pd.Series(graded_correction(t, idx, bmin, bmax), index=idx)
+    o = pd.Series(t, index=idx)
+    day = idx.floor('D')
+    dmin, dmax = (o.groupby(day).min() - c.groupby(day).min()), (o.groupby(day).max() - c.groupby(day).max())
+    jan = dmin.index.month == 1
+    assert np.allclose(dmin[jan], 3.0) and np.allclose(dmax[jan], 1.0)                # extremes moved by their own bias
+    assert np.allclose(dmin[~jan], 0.0) and np.allclose(dmax[~jan], 0.0)              # other months untouched
+    diff = (o - c)[idx.month == 1]
+    assert diff.min() >= 1.0 - 1e-9 and diff.max() <= 3.0 + 1e-9                      # hours between: in proportion

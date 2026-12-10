@@ -81,6 +81,8 @@ def monthly_comparison(key: str) -> dict:
             'tmin_djf': {'pvgis': float(djf.tmin_pvgis.mean()), 'station': float(djf.tmin_station.mean())},
             'tmin_bias_k_by_month': {int(mo): float(v) for mo, v in (m.tmin_pvgis - m.tmin_station).groupby(m.month).mean().items()},
             'tmin_all_months_bias_k': float((m.tmin_pvgis - m.tmin_station).mean()),
+            'tmax_bias_k_by_month': {int(mo): float(v) for mo, v in (m.tmax_pvgis - m.tmax_station).groupby(m.month).mean().items()},
+            'tmax_all_months_bias_k': float((m.tmax_pvgis - m.tmax_station).mean()),
             'pvgis_hours_le0_per_year': d.attrs['hours_le0_per_year']}
 
 
