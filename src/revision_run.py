@@ -238,7 +238,8 @@ def site_run(key, rec, dataset, n_boot=int(__import__('os').environ.get('N_BOOT'
     S['bootstrap'] = boot
     print(f'  [{key}] bootstrap done {time.time()-t0:.0f}s', flush=True)
 
-    # ---- enclosure options on a 50 Wp x 0.25 kWh grid (classes A and D), enclosure capital included
+    # ---- enclosure options on the enclosure grid (50 Wp x 0.25 kWh, or the first coarser step that keeps the
+    #      grid within 2,600 designs), classes A and D, enclosure capital included
     encl = {}
     for dpv, db in ((50.0, 0.25), (100.0, 0.5), (200.0, 1.0)):
         pv_e = np.arange(pv_grid[0], pv_grid[-1] * 1.5 + 1, dpv)

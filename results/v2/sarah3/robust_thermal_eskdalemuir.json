@@ -169,7 +169,13 @@
     "t_batt_min_c": -15.891029003153108,
     "class_met": false
    },
-   "resized": null
+   "resized": {
+    "pv_wp": 1050.0,
+    "battery_kwh": 15.25,
+    "npc_5pct": 29305.15564393794,
+    "npc_change_pct": 65.0871991997816,
+    "grid_extensions": 2
+   }
   }
  }
 }

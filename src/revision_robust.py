@@ -14,11 +14,17 @@ what:
   thermal  classes A and D with a colder air-temperature input and with
            less heat dissipated in the enclosure: the central designs
            re-evaluated, and the designs re-sized on the site grid;
+  thermal5c classes A and D under a 5 degC charge limit with the air
+           temperature 3 K colder (the winter-night bias of the reanalysis
+           temperature found at Lerwick): the central designs re-evaluated
+           and the three enclosure options re-sized;
   noheater classes A and D without the 3 W ancillary allowance of the
            design load (Table S2 of the supplement), in the insulated
            cabinet and buried;
   factorial the factorial experiment on the class A design (replaces the
-           ``factorial_class_A`` entry of econ_<key>.json).
+           ``factorial_class_A`` entry of econ_<key>.json);
+  grids    the design grid of the lead-acid search (step and extent), with a
+           check that the stored lead-acid designs are inside it.
 
 Requires results/v2/sarah3/site_<key>.json (python -m src.revision_run).
 """
@@ -181,15 +187,77 @@ def thermal(key, rec, site):
     return out
 
 
-ANCILLARY_W = 3.0 * 1.2      # ancillary allowance of the design load with its 20% margin
+ANCILLARY_NOMINAL_W = 3.0                   # ancillary allowance of Table S2, before the 20% margin
+ANCILLARY_W = ANCILLARY_NOMINAL_W * 1.2     # its share of the 14.64 W design load
+
+
+def thermal5c(key, rec, site, air_offset_k=-3.0):
+    """Classes A and D under a 5 degC charge limit with the air temperature
+    ``air_offset_k`` colder in every hour: the central designs re-evaluated
+    (and, as a check on the stored results, also without the offset), and the
+    three enclosure options of the 5 degC analysis re-sized on the enclosure
+    grid of the site."""
+    sc = R.CENTRAL
+    sc5 = replace(sc, chem=replace(sc.chem, t_block_c=5.0, t_full_c=10.0))
+    g = site['grid']
+    step = site.get('enclosure_grid_step', [50.0, 0.25])
+    pv_e = np.arange(g['pv'][0], g['pv'][1] * 1.5 + 1, step[0])
+    b_e = np.arange(g['battery'][0], g['battery'][1] * 1.6 + 0.01, step[1])
+    recv = replace(rec, t_air=np.ascontiguousarray(rec.t_air + air_offset_k), soil={})
+    out = {'air_offset_k': air_offset_k, 'charge_block_c': 5.0, 'grid_step': [float(step[0]), float(step[1])]}
+
+    def status(r, d0, scv, tgt, allow):
+        worst = None
+        for ch in R.CHAINS:
+            o = R.run(r, ch, d0['pv_wp'], d0['battery_kwh'], scv)
+            m = R.annual_metrics(r, o, sc.load_w)
+            s = {'years_over_target': int((m['lolp_pct'] > tgt + 1e-12).sum()), 'max_lolp_pct': float(m['lolp_pct'].max()),
+                 'mean_lolp_pct': float(m['lolp_pct'].mean()), 'longest_h': int(m['longest_overall_h']),
+                 't_batt_le5_h_per_yr': float((o[3] <= 5.0).sum() / rec.n_years), 't_batt_min_c': float(o[3].min()),
+                 'chain': ch}
+            if worst is None or (s['years_over_target'], s['max_lolp_pct']) > (worst['years_over_target'], worst['max_lolp_pct']):
+                worst = s
+        return {'pv_wp': d0['pv_wp'], 'battery_kwh': d0['battery_kwh'], **worst,
+                'class_met': bool(worst['years_over_target'] <= allow)}
+
+    same = {}
+    for cn in ('A', 'D'):
+        tgt, allow = CLASSES[cn]
+        d0 = site['classes'][cn]
+        same[cn] = {'record_temperature': status(rec, d0, sc5, tgt, allow),
+                    'air_offset': status(recv, d0, sc5, tgt, allow),
+                    'air_offset_0c_limit': status(recv, d0, sc, tgt, allow)}
+    out['central_design'] = same
+    opts = {'insulated_cabinet': (R.Thermal(), 250.0),
+            'insulated_self_heating': (R.Thermal(heater_w=20.0, heater_on_c=8.0, heater_off_c=11.0), 350.0),
+            'buried': (R.Thermal(mode='buried'), 650.0)}
+    res = {}
+    for en, (th, capex) in opts.items():
+        sce = replace(sc5, thermal=th)
+        ge = R.grid_eval(recv, sce, pv_e, b_e)
+        r = {'enclosure_capex_gbp': capex}
+        for cn in ('A', 'D'):
+            tgt, allow = CLASSES[cn]
+            d, n_ext = R.select_extending(recv, sce, pv_e, b_e, tgt, allow, R.CHAINS, g=ge)
+            if d is None:
+                r[cn] = None
+                continue
+            n5 = C.solar_npc(d[0], d[1], sce, 0.05, capex)[0]
+            ref = site['classes'][cn]['npc_5pct']
+            r[cn] = {'pv_wp': d[0], 'battery_kwh': d[1], 'npc_5pct': n5, 'reference_npc_5pct': ref,
+                     'npc_change_pct': (n5 / ref - 1.0) * 100.0, 'grid_extensions': n_ext}
+        res[en] = r
+    out['enclosures'] = res
+    return out
 
 
 def noheater(key, rec, site):
     """Classes A and D without the ancillary allowance (relays, indicators,
-    small heater): 11.04 W, of which 6.6 W is dissipated in the enclosure."""
+    small heater): 11.04 W, of which 7.2 W (logger and router, before the
+    margin) is dissipated in the enclosure."""
     sc = R.CENTRAL
     lw = sc.load_w - ANCILLARY_W
-    diss = sc.load_w * sc.thermal.f_elec - ANCILLARY_W
+    diss = sc.load_w * sc.thermal.f_elec - ANCILLARY_NOMINAL_W
     out = {'load_w': lw, 'dissipated_w': diss}
     for en, (th, capex) in (('insulated_cabinet', (R.Thermal(), 250.0)), ('buried', (R.Thermal(mode='buried'), 650.0))):
         scv = replace(sc, load_w=lw, thermal=replace(th, f_elec=diss / lw))
@@ -211,12 +279,31 @@ def noheater(key, rec, site):
     return out
 
 
+def grids(key, rec, site):
+    """Grid of the PV with lead-acid search of ``revision_econ`` (not stored
+    there), and whether the stored designs lie inside it."""
+    sca = replace(R.CENTRAL, chem=C.AGM)
+    pv_g, b_g = R.auto_grid(rec, sca, max_designs=2600)
+    econ = json.loads((R.RESULTS / 'sarah3' / f'econ_{key}.json').read_text())
+    out = {'pv_agm': {'pv_wp': [float(pv_g[0]), float(pv_g[-1]), float(pv_g[1] - pv_g[0])],
+                      'battery_kwh': [float(b_g[0]), float(b_g[-1]), float(round(b_g[1] - b_g[0], 4))],
+                      'n_designs': int(len(pv_g) * len(b_g))}}
+    for cn in ('A', 'D'):
+        d = econ['pv_agm'][cn]
+        if d:
+            on = bool(np.isclose(pv_g, d['pv_wp']).any() and np.isclose(b_g, d['battery_kwh']).any())
+            out['pv_agm'][cn] = {'pv_wp': d['pv_wp'], 'battery_kwh': d['battery_kwh'], 'on_grid': on,
+                                 'interior': bool(d['pv_wp'] < pv_g[-1] - 1e-9 and d['battery_kwh'] < b_g[-1] - 1e-9)}
+    return out
+
+
 def factorial(key, rec, site):
     a = site['classes']['A']
     return _factorial(rec, a['pv_wp'], a['battery_kwh'], R.CENTRAL)
 
 
-WHAT = {'boot': boot, 'lcoe': lcoe, 'cash': cash, 'thermal': thermal, 'noheater': noheater, 'factorial': factorial}
+WHAT = {'boot': boot, 'lcoe': lcoe, 'cash': cash, 'thermal': thermal, 'thermal5c': thermal5c, 'noheater': noheater,
+        'factorial': factorial, 'grids': grids}
 
 
 def main(dataset, what, keys=None):

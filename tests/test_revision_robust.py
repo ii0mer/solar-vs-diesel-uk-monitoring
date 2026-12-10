@@ -38,11 +38,29 @@ def test_select_extending_returns_interior_design():
     assert d is not None
     if d0 is not None and (d0[0] >= pv[-1] or d0[1] >= bat[-1]):
         assert n_ext >= 1
-    # the design returned is not on the upper edge of the grid finally searched, unless the rounds ran out
+    # the search stopped before the rounds ran out, so the design is inside the grid finally searched
+    assert n_ext < 4, 'the toy case must be solved before the rounds run out'
     step_b = bat[1] - bat[0]
-    b_hi = bat[0] + (bat[-1] - bat[0]) * 1.5 ** n_ext
-    assert d[1] < b_hi + 1e-9 or n_ext == 4
-    assert d[1] % step_b == pytest.approx(0.0) or (d[1] - bat[0]) / step_b == pytest.approx(round((d[1] - bat[0]) / step_b))
+    b_last = bat[-1]
+    for _ in range(n_ext):                      # the longest the battery axis can have become
+        b_last = np.arange(bat[0], bat[0] + (b_last - bat[0]) * 1.5 + step_b / 2, step_b)[-1]
+    assert d[1] < b_last - 1e-9
+    assert (d[1] - bat[0]) / step_b == pytest.approx(round((d[1] - bat[0]) / step_b))   # on the grid
+
+
+def test_select_extending_extends_when_no_design_meets_the_class():
+    rec = _toy_record()
+    sc = R.CENTRAL
+    # a grid on which nothing can carry the load through the winter without an unmet hour
+    pv = np.arange(100.0, 301.0, 100.0)
+    bat = np.arange(0.25, 0.51, 0.25)
+    g = R.grid_eval(rec, sc, pv, bat)
+    assert R.select_design(g, 0.0, 0)[1] is None
+    d, n_ext = R.select_extending(rec, sc, pv, bat, 0.0, 0, g=g, max_rounds=6)
+    assert d is not None and n_ext >= 1
+    assert d[0] > pv[-1] or d[1] > bat[-1]
+    # with no round allowed, the result is None as before
+    assert R.select_extending(rec, sc, pv, bat, 0.0, 0, g=g, max_rounds=0) == (None, 0)
 
 
 def test_select_extending_no_extension_when_interior():

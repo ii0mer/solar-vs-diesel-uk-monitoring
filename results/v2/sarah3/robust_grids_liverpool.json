@@ -1,0 +1,27 @@
+{
+ "pv_agm": {
+  "pv_wp": [
+   100.0,
+   2100.0,
+   50.0
+  ],
+  "battery_kwh": [
+   0.75,
+   11.25,
+   0.25
+  ],
+  "n_designs": 1763,
+  "A": {
+   "pv_wp": 800.0,
+   "battery_kwh": 3.0,
+   "on_grid": true,
+   "interior": true
+  },
+  "D": {
+   "pv_wp": 950.0,
+   "battery_kwh": 5.5,
+   "on_grid": true,
+   "interior": true
+  }
+ }
+}

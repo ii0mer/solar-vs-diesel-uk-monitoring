@@ -114,7 +114,7 @@ def fig1(d):
     a.minorticks_off()
     a.set_xlabel('Measured ten-day irradiation, array plane (kWh m$^{-2}$)')
     a.set_ylabel('Satellite-derived (kWh m$^{-2}$)')
-    a.set_title('Satellite data overstate the dullest winter periods')
+    a.set_title('Satellite data overstate dull winter periods')
     a.legend(loc='upper left', handlelength=1.8, borderaxespad=0.3)
     _panel(a, 'a')
 
@@ -408,7 +408,7 @@ def graphical_abstract(d):
     dz = common['diesel_A2']['0.05']
     pv = sorted(site[k]['classes']['A']['npc_5pct'] / 1000.0 for k in ORDER)
     d12, d2 = dz['standby_code_12']['npc'] / 1000.0, dz['wear_based_2']['npc'] / 1000.0
-    _rows(c, ['Diesel, 12 visits a year', 'Diesel, 2 visits a year', 'Solar–battery, 2 visits'],
+    _rows(c, ['Diesel, 12 visits a year', 'Diesel, 2 visits a year', 'Solar–battery, class A'],
           [0, 0, pv[0]], [d12, d2, pv[-1]], [f'£{d12:.0f}k', f'£{d2:.0f}k', f'£{pv[0]:.0f}–{pv[-1]:.0f}k'],
           [INK2, INK2, C_MULTI], 52.0, dots=[None, None, pv])
     c.set_xticks([0, 10, 20, 30, 40, 50])

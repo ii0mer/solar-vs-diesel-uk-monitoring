@@ -427,17 +427,20 @@ def select_extending(rec: Record, sc: Scenario, pv_grid, battery_grid, target_pc
     design lies on the upper edge of the grid (largest array or largest
     battery), the grid is extended by half its span in that direction, with
     the same steps, and the search is repeated, so that the design returned
-    is interior. Returns (design or None, number of extensions)."""
+    is interior. If no design on the grid meets the class, the grid is
+    extended in both directions in the same way. Returns (design or None,
+    number of extensions); None means that no design was found within
+    ``max_rounds`` extensions."""
     pv = np.asarray(pv_grid, dtype=float)
     bat = np.asarray(battery_grid, dtype=float)
     g = grid_eval(rec, sc, pv, bat, chains=chains) if g is None else g
     _, d = select_design(g, target_pct, allowance, chains)
     n_ext = 0
-    while d is not None and n_ext < max_rounds and (d[0] >= pv[-1] - 1e-9 or d[1] >= bat[-1] - 1e-9):
-        if d[0] >= pv[-1] - 1e-9:
+    while n_ext < max_rounds and (d is None or d[0] >= pv[-1] - 1e-9 or d[1] >= bat[-1] - 1e-9):
+        if d is None or d[0] >= pv[-1] - 1e-9:
             step = pv[1] - pv[0]
             pv = np.arange(pv[0], pv[0] + (pv[-1] - pv[0]) * 1.5 + step / 2, step)
-        if d[1] >= bat[-1] - 1e-9:
+        if d is None or d[1] >= bat[-1] - 1e-9:
             step = bat[1] - bat[0]
             bat = np.arange(bat[0], bat[0] + (bat[-1] - bat[0]) * 1.5 + step / 2, step)
         g = grid_eval(rec, sc, pv, bat, chains=chains)

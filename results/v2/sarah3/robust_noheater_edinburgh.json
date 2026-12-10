@@ -1,6 +1,6 @@
 {
  "load_w": 11.040000000000001,
- "dissipated_w": 6.6,
+ "dissipated_w": 7.199999999999999,
  "insulated_cabinet": {
   "grid_step": [
    37.70491803278689,
@@ -13,7 +13,7 @@
    "npc_5pct": 12320.832142401874,
    "reference_npc_5pct": 13879.63444219553,
    "npc_change_pct": -11.23085990690601,
-   "t_batt_le0_h_per_yr": 27.05263157894737,
+   "t_batt_le0_h_per_yr": 25.05263157894737,
    "grid_extensions": 0
   },
   "D": {
@@ -22,7 +22,7 @@
    "npc_5pct": 15480.579942894748,
    "reference_npc_5pct": 17511.01474263113,
    "npc_change_pct": -11.595186398839719,
-   "t_batt_le0_h_per_yr": 11.368421052631579,
+   "t_batt_le0_h_per_yr": 9.210526315789474,
    "grid_extensions": 0
   }
  },

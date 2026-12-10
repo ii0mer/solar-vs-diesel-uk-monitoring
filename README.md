@@ -27,8 +27,10 @@ file. The two share the load model, the PV chain and the cost basis.
   battery left at air temperature raises lifetime cost by up to 61% at the cold sites; an insulated
   cabinet warmed by the station's own electronics is enough under a 0 °C charge limit but not under a 5 °C one,
   and the result depends on the heat released in the enclosure: with half of it, class D at Eskdalemuir costs
-  33% more. The PVGIS air temperature agrees with Met Office station records except at
-  Lerwick, where it is about 3 K too warm on winter nights and a 3 K colder input changes cost by under 1%.
+  33% more. The PVGIS air temperature agrees with the Met Office station record at
+  Eskdalemuir and lies within 0.5 K of the 1991–2020 station averages at the four city sites (an indicative
+  comparison); at Lerwick it is about 3 K too warm on winter nights: a 3 K colder input adds under 1% to the cost of
+  the re-sized designs under the 0 °C limit, and the 5 °C results for Lerwick are computed with the colder input.
 - **Satellite irradiance is optimistic in dull winter weeks.** Against one-minute measurements at the two UK
   stations of the Baseline Surface Radiation Network, the 5th percentile of ten-day winter irradiation in the array
   plane is overstated by 24% (Lerwick) and 40% (Camborne); a 15% margin on array
@@ -37,7 +39,7 @@ file. The two share the load model, the PV chain and the cost basis.
 - **Against a diesel set, attendance decides.** A battery-buffered diesel set costs £41.1k over 25 years
   with 12 visits a year and £12.9k with 2; the class A PV supply costs
   £12.3–22.1k. With wear-based servicing diesel is level with class A PV at the three English sites
-  and cheaper at the three Scottish ones; against the zero-outage class D it is 14–98% cheaper.
+  and cheaper at the three Scottish ones; the zero-outage class D PV supply is 14–98% dearer than that diesel set at every site.
 
 ### Designs (governing year 24 of 25, worse of two PV conversion models)
 
@@ -68,7 +70,8 @@ python -m src.revision_econ sarah3          # costs, alternatives, load classes,
 python -m src.revision_run bridge           # from the rule of the original submission to the revised designs
 python -m src.revision_run tilt             # array tilted 15 degrees steeper
 python -m src.revision_extra sarah3         # sizing margins, soil diffusivity, winter resource, soil check
-for w in boot lcoe cash thermal noheater factorial; do python -m src.revision_robust sarah3 $w; done   # robustness runs
+for w in boot lcoe cash thermal noheater factorial grids; do python -m src.revision_robust sarah3 $w; done   # robustness runs
+python -m src.revision_robust sarah3 thermal5c lerwick   # 5 degC charge limit with air 3 K colder (Lerwick)
 python -m src.temperature_check             # PVGIS air temperature against Met Office station records
 python -m src.bsrn_validation <dir>         # test against measurements (needs the BSRN files, see below)
 python -m src.figdata_v2 <dir>
@@ -84,7 +87,7 @@ The six-site run takes about an hour on two cores with `numba`.
 | `src/revision.py`, `src/revision_run.py` | Records, grids, reliability classes, bootstrap, enclosure options, bridge and tilt runs |
 | `src/revision_econ.py`, `src/comparators.py` | Discounted cash flow; PV–lead-acid, fuel-cell and diesel hybrids; diesel attendance regimes; load classes; factorial |
 | `src/revision_extra.py` | Margins, single-chain designs, soil diffusivity, winter resource statistics |
-| `src/revision_robust.py` | Bootstrap block lengths for every class, LCOE on delivered energy, cash-flow sensitivities (battery life, capital, visit cost, degradation, margin), thermal-input sensitivities, designs without the ancillary allowance, factorial |
+| `src/revision_robust.py` | Bootstrap block lengths for every class, LCOE on delivered energy, cash-flow sensitivities (battery life, capital, visit cost, degradation, margin), thermal-input sensitivities (also under a 5 °C charge limit at Lerwick), designs without the ancillary allowance, factorial, grid of the lead-acid search |
 | `src/temperature_check.py` | PVGIS air temperature against Met Office station series (Lerwick, Eskdalemuir) and 1991–2020 averages (four cities) |
 
 The design grid is 25 Wp × 0.125 kWh at Southampton and Liverpool and 50 Wp × 0.25 kWh at the other four sites; the
@@ -106,22 +109,6 @@ of the grid. Differences in cost below about 2% are not resolved.
 - **Met Office historic station data**, Lerwick and Eskdalemuir (monthly mean daily minimum and maximum
   temperature and days of air frost): `data/metoffice/`. Contains public sector information licensed under the
   Open Government Licence v3.0. Used by `src/temperature_check.py`; see `data/metoffice/README.md`.
-
-## Use of AI tools
-
-The code of the v2.0 model and analysis was written, run and debugged with an AI coding assistant (Claude,
-Anthropic) working under the authors' direction. Every result is computed by the deterministic code in this
-repository from the public input data; none was generated by a language model.
-
-## Data
-
-- **PVGIS 5.3 (PVGIS-SARAH3), hourly 2005–2023**, for the six sites and Camborne, with and without terrain horizon, plus
-  the typical meteorological years: `data/pvgis_v2/*.csv.gz`. PVGIS data © European Union, 2001–2026.
-- **Baseline Surface Radiation Network (BSRN) one-minute measurements**, Lerwick and Camborne, January 2005 to July
-  2017. These files are **not redistributed here** (BSRN data release guidelines). Download them from PANGAEA
-  (Lerwick: doi:10.1594/PANGAEA.945264; Camborne: doi:10.1594/PANGAEA.945262) and convert them with
-  `tools/bsrn_hourly.py`; see `data/bsrn/README.md`. The statistics derived from them are in
-  `results/v2/validation_*.json`.
 
 ## Use of AI tools
 
