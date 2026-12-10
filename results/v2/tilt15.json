@@ -1,0 +1,206 @@
+{
+ "Southampton": {
+  "dec_daily_kwh_per_kwp": {
+   "study": 1.441673427197221,
+   "pvgis": 1.4001668503638636
+  },
+  "annual_kwh_per_kwp": {
+   "study": 1005.1162413851351,
+   "pvgis": 981.0961947000167
+  },
+  "A": {
+   "design": [
+    750.0,
+    1.5
+   ],
+   "npc_5pct": 12591.623603633467,
+   "latitude_tilt_design": [
+    725.0,
+    1.375
+   ],
+   "latitude_tilt_npc_5pct": 12339.45513053979
+  },
+  "D": {
+   "design": [
+    900.0,
+    3.0
+   ],
+   "npc_5pct": 14942.645280757592,
+   "latitude_tilt_design": [
+    1025.0,
+    2.25
+   ],
+   "latitude_tilt_npc_5pct": 14667.13444219553
+  }
+ },
+ "Birmingham": {
+  "dec_daily_kwh_per_kwp": {
+   "study": 1.3507849660259512,
+   "pvgis": 1.3083833132291491
+  },
+  "annual_kwh_per_kwp": {
+   "study": 914.0268472757416,
+   "pvgis": 886.9230441542159
+  },
+  "A": {
+   "design": [
+    700.0,
+    2.5
+   ],
+   "npc_5pct": 13483.971388382883,
+   "latitude_tilt_design": [
+    700.0,
+    2.25
+   ],
+   "latitude_tilt_npc_5pct": 13204.63444219553
+  },
+  "D": {
+   "design": [
+    1050.0,
+    5.0
+   ],
+   "npc_5pct": 17852.340850256423,
+   "latitude_tilt_design": [
+    1100.0,
+    4.5
+   ],
+   "latitude_tilt_npc_5pct": 17518.666957881716
+  }
+ },
+ "Liverpool": {
+  "dec_daily_kwh_per_kwp": {
+   "study": 1.1642738211128993,
+   "pvgis": 1.1181758250514218
+  },
+  "annual_kwh_per_kwp": {
+   "study": 906.4339807905426,
+   "pvgis": 880.4714651396215
+  },
+  "A": {
+   "design": [
+    650.0,
+    2.0
+   ],
+   "npc_5pct": 12700.297496008176,
+   "latitude_tilt_design": [
+    625.0,
+    2.0
+   ],
+   "latitude_tilt_npc_5pct": 12587.797496008176
+  },
+  "D": {
+   "design": [
+    800.0,
+    3.25
+   ],
+   "npc_5pct": 14771.982226944945,
+   "latitude_tilt_design": [
+    850.0,
+    3.0
+   ],
+   "latitude_tilt_npc_5pct": 14717.645280757592
+  }
+ },
+ "Eskdalemuir": {
+  "dec_daily_kwh_per_kwp": {
+   "study": 0.7651226968308014,
+   "pvgis": 0.7176910914548836
+  },
+  "annual_kwh_per_kwp": {
+   "study": 758.437735464693,
+   "pvgis": 728.3333928478705
+  },
+  "A": {
+   "design": [
+    1150.0,
+    3.5
+   ],
+   "npc_5pct": 16626.3191731323,
+   "latitude_tilt_design": [
+    1200.0,
+    3.25
+   ],
+   "latitude_tilt_npc_5pct": 16571.982226944943
+  },
+  "D": {
+   "design": [
+    1400.0,
+    3.75
+   ],
+   "npc_5pct": 18030.656119319654,
+   "latitude_tilt_design": [
+    1400.0,
+    3.5
+   ],
+   "latitude_tilt_npc_5pct": 17751.3191731323
+  }
+ },
+ "Edinburgh": {
+  "dec_daily_kwh_per_kwp": {
+   "study": 0.9874780634570316,
+   "pvgis": 0.9528924996838344
+  },
+  "annual_kwh_per_kwp": {
+   "study": 846.0483889884545,
+   "pvgis": 820.5166600944
+  },
+  "A": {
+   "design": [
+    800.0,
+    2.5
+   ],
+   "npc_5pct": 13933.971388382883,
+   "latitude_tilt_design": [
+    850.0,
+    2.25
+   ],
+   "latitude_tilt_npc_5pct": 13879.63444219553
+  },
+  "D": {
+   "design": [
+    800.0,
+    5.75
+   ],
+   "npc_5pct": 17565.351688818486,
+   "latitude_tilt_design": [
+    850.0,
+    5.5
+   ],
+   "latitude_tilt_npc_5pct": 17511.01474263113
+  }
+ },
+ "Lerwick": {
+  "dec_daily_kwh_per_kwp": {
+   "study": 0.3587496921483143,
+   "pvgis": 0.3266595593489416
+  },
+  "annual_kwh_per_kwp": {
+   "study": 701.5784222528463,
+   "pvgis": 677.8620359558655
+  },
+  "A": {
+   "design": [
+    1700.0,
+    6.25
+   ],
+   "npc_5pct": 22174.025581193193,
+   "latitude_tilt_design": [
+    1750.0,
+    6.0
+   ],
+   "latitude_tilt_npc_5pct": 22119.688635005838
+  },
+  "D": {
+   "design": [
+    2100.0,
+    7.25
+   ],
+   "npc_5pct": 25091.373365942607,
+   "latitude_tilt_design": [
+    2250.0,
+    7.0
+   ],
+   "latitude_tilt_npc_5pct": 25487.036419755255
+  }
+ }
+}

@@ -53,7 +53,7 @@ class Thermal:
     c_fixed_j_per_k: float = 15e3      # enclosure, electronics, air
     c_batt_j_per_k_per_kwh: float = 10e3   # ~10 kg/kWh x 1.0 kJ/(kg K)
     f_elec: float = 10.2 / 14.64       # share of the design load dissipated in the enclosure
-    solar_aa_m2: float = 0.05          # absorptance x exposed area (light-coloured, above ground)
+    solar_aa_m2: float = 0.0           # solar gain coefficient (m2); 0 = enclosure shaded by the array (central, conservative in winter)
     ua_vent_w_per_k: float = 8.0       # conductance with the thermostatic vent open
     t_vent_c: float = 25.0             # vent opening temperature
     depth_m: float = 0.75
@@ -169,21 +169,27 @@ def load_records(dataset: str = 'sarah2', keys=None) -> dict:
     'sarah2'            v1 inputs: four cities, PVGIS-SARAH2 2005-2020, no horizon
     'sarah3'            v2 inputs: six sites, PVGIS-SARAH3 2005-2023, terrain horizon on
     'sarah3_nohorizon'  as 'sarah3' with the terrain horizon off
+    'sarah3_tilt15'     as 'sarah3' with the array tilted at latitude + 15 degrees
     """
     from . import pvgis_series as ps
     from .validation import chain_from_poa
     from .sites import SITES_V2
     losses = LossChain()
     out = {}
+    tilt_add = 0.0
     if dataset == 'sarah2':
         series = ps.load_all()
+    elif dataset == 'sarah3_tilt15':
+        from .sites import SITE_ORDER_V2
+        series = {k: ps.load_seriescalc_v2(k, horizon=True, tilt15=True) for k in (keys or SITE_ORDER_V2)}
+        tilt_add = 15.0
     else:
         series = ps.load_all_v2(horizon=(dataset != 'sarah3_nohorizon'), keys=keys)
     for key, s in series.items():
         if keys is not None and key not in keys:
             continue
         site = SITES_V2[key]
-        pvk = {'study': chain_from_poa(s, site, pdc0_w=1000.0, losses=losses).values,
+        pvk = {'study': chain_from_poa(s, site, tilt_deg=min(90.0, site.latitude + tilt_add), pdc0_w=1000.0, losses=losses).values,
                'pvgis': (s.data['p_pvgis_w'].values / s.kwp) * losses.derate}
         out[key] = make_record(key, site.name, s, pvk)
     return out

@@ -1,0 +1,282 @@
+{
+ "southampton": {
+  "5.00e-07_0.75": {
+   "mean_c": 11.20363917667254,
+   "range_of_monthly_means_k": 8.68028856351153,
+   "coldest_month_mean_c": 7.009053185065234,
+   "warmest_month_mean_c": 15.689341748576764,
+   "min_hourly_c": 3.7680829544959904,
+   "hours_le0_per_yr": 0.0,
+   "hours_le5_per_yr": 109.21052631578948
+  },
+  "5.00e-07_1.0": {
+   "mean_c": 11.200014263351415,
+   "range_of_monthly_means_k": 7.721245783385507,
+   "coldest_month_mean_c": 7.47179157819151,
+   "warmest_month_mean_c": 15.193037361577018,
+   "min_hourly_c": 4.963509169049326,
+   "hours_le0_per_yr": 0.0,
+   "hours_le5_per_yr": 1.9473684210526316
+  },
+  "7.20e-07_0.75": {
+   "mean_c": 11.206143919909941,
+   "range_of_monthly_means_k": 9.06785313188205,
+   "coldest_month_mean_c": 6.823208625613332,
+   "warmest_month_mean_c": 15.891061757495383,
+   "min_hourly_c": 3.1004461594576926,
+   "hours_le0_per_yr": 0.0,
+   "hours_le5_per_yr": 219.42105263157896
+  },
+  "7.20e-07_1.0": {
+   "mean_c": 11.203078942248428,
+   "range_of_monthly_means_k": 8.242771471907028,
+   "coldest_month_mean_c": 7.223287793239571,
+   "warmest_month_mean_c": 15.4660592651466,
+   "min_hourly_c": 4.231612387447598,
+   "hours_le0_per_yr": 0.0,
+   "hours_le5_per_yr": 42.473684210526315
+  },
+  "1.00e-06_0.75": {
+   "mean_c": 11.207838512585532,
+   "range_of_monthly_means_k": 9.361479613237695,
+   "coldest_month_mean_c": 6.6800348365477555,
+   "warmest_month_mean_c": 16.04151444978545,
+   "min_hourly_c": 2.484972016402995,
+   "hours_le0_per_yr": 0.0,
+   "hours_le5_per_yr": 302.8421052631579
+  },
+  "1.00e-06_1.0": {
+   "mean_c": 11.205157969016716,
+   "range_of_monthly_means_k": 8.642655531042546,
+   "coldest_month_mean_c": 7.029683153422656,
+   "warmest_month_mean_c": 15.672338684465203,
+   "min_hourly_c": 3.659173614033602,
+   "hours_le0_per_yr": 0.0,
+   "hours_le5_per_yr": 134.31578947368422
+  }
+ },
+ "birmingham": {
+  "5.00e-07_0.75": {
+   "mean_c": 9.869572925516861,
+   "range_of_monthly_means_k": 8.916415036116696,
+   "coldest_month_mean_c": 5.614866216921662,
+   "warmest_month_mean_c": 14.531281253038358,
+   "min_hourly_c": 1.5897114408327155,
+   "hours_le0_per_yr": 0.0,
+   "hours_le5_per_yr": 575.3684210526316
+  },
+  "5.00e-07_1.0": {
+   "mean_c": 9.866221956511797,
+   "range_of_monthly_means_k": 7.968037433272039,
+   "coldest_month_mean_c": 6.060190271027594,
+   "warmest_month_mean_c": 14.028227704299633,
+   "min_hourly_c": 3.0067978553860515,
+   "hours_le0_per_yr": 0.0,
+   "hours_le5_per_yr": 347.36842105263156
+  },
+  "7.20e-07_0.75": {
+   "mean_c": 9.871860287067456,
+   "range_of_monthly_means_k": 9.29355844764325,
+   "coldest_month_mean_c": 5.4405559315444565,
+   "warmest_month_mean_c": 14.734114379187707,
+   "min_hourly_c": 0.7801551981763601,
+   "hours_le0_per_yr": 0.0,
+   "hours_le5_per_yr": 718.0526315789474
+  },
+  "7.20e-07_1.0": {
+   "mean_c": 9.869026761690165,
+   "range_of_monthly_means_k": 8.481704482649373,
+   "coldest_month_mean_c": 5.82354557406687,
+   "warmest_month_mean_c": 14.305250056716243,
+   "min_hourly_c": 2.1419245875058674,
+   "hours_le0_per_yr": 0.0,
+   "hours_le5_per_yr": 451.5263157894737
+  },
+  "1.00e-06_0.75": {
+   "mean_c": 9.873484692611353,
+   "range_of_monthly_means_k": 9.581104310693952,
+   "coldest_month_mean_c": 5.305177171306828,
+   "warmest_month_mean_c": 14.886281482000781,
+   "min_hourly_c": 0.12745823622466035,
+   "hours_le0_per_yr": 0.0,
+   "hours_le5_per_yr": 835.3684210526316
+  },
+  "1.00e-06_1.0": {
+   "mean_c": 9.871040331627627,
+   "range_of_monthly_means_k": 8.877933395848801,
+   "coldest_month_mean_c": 5.637861776742401,
+   "warmest_month_mean_c": 14.515795172591202,
+   "min_hourly_c": 1.4394101233305752,
+   "hours_le0_per_yr": 0.0,
+   "hours_le5_per_yr": 586.3157894736842
+  }
+ },
+ "eskdalemuir": {
+  "5.00e-07_0.75": {
+   "mean_c": 7.51609915196008,
+   "range_of_monthly_means_k": 8.295271944244938,
+   "coldest_month_mean_c": 3.5481630103828463,
+   "warmest_month_mean_c": 11.843434954627783,
+   "min_hourly_c": -1.0113602237051038,
+   "hours_le0_per_yr": 15.578947368421053,
+   "hours_le5_per_yr": 2491.684210526316
+  },
+  "5.00e-07_1.0": {
+   "mean_c": 7.513347259091057,
+   "range_of_monthly_means_k": 7.444537816256604,
+   "coldest_month_mean_c": 3.9501378497186295,
+   "warmest_month_mean_c": 11.394675665975234,
+   "min_hourly_c": 0.7209115013075852,
+   "hours_le0_per_yr": 0.0,
+   "hours_le5_per_yr": 2041.9473684210527
+  },
+  "7.20e-07_0.75": {
+   "mean_c": 7.518180212988015,
+   "range_of_monthly_means_k": 8.626888571753053,
+   "coldest_month_mean_c": 3.3940413433196435,
+   "warmest_month_mean_c": 12.020929915072696,
+   "min_hourly_c": -2.0430386761559616,
+   "hours_le0_per_yr": 29.94736842105263,
+   "hours_le5_per_yr": 2601.315789473684
+  },
+  "7.20e-07_1.0": {
+   "mean_c": 7.515967341813127,
+   "range_of_monthly_means_k": 7.901318465861708,
+   "coldest_month_mean_c": 3.738468137882854,
+   "warmest_month_mean_c": 11.639786603744563,
+   "min_hourly_c": -0.32429615478333873,
+   "hours_le0_per_yr": 6.684210526315789,
+   "hours_le5_per_yr": 2283.2631578947367
+  },
+  "1.00e-06_0.75": {
+   "mean_c": 7.519669183614402,
+   "range_of_monthly_means_k": 8.880440240519256,
+   "coldest_month_mean_c": 3.2743412740681626,
+   "warmest_month_mean_c": 12.154781514587418,
+   "min_hourly_c": -2.899540973867352,
+   "hours_le0_per_yr": 40.8421052631579,
+   "hours_le5_per_yr": 2664.4736842105262
+  },
+  "1.00e-06_1.0": {
+   "mean_c": 7.5178679973107485,
+   "range_of_monthly_means_k": 8.254731620481994,
+   "coldest_month_mean_c": 3.5719363850406864,
+   "warmest_month_mean_c": 11.82666800552268,
+   "min_hourly_c": -1.2402478517103515,
+   "hours_le0_per_yr": 18.68421052631579,
+   "hours_le5_per_yr": 2454.157894736842
+  }
+ },
+ "edinburgh": {
+  "5.00e-07_0.75": {
+   "mean_c": 8.498834259758818,
+   "range_of_monthly_means_k": 7.901129350671236,
+   "coldest_month_mean_c": 4.803154698651114,
+   "warmest_month_mean_c": 12.70428404932235,
+   "min_hourly_c": 0.8275476956597306,
+   "hours_le0_per_yr": 0.0,
+   "hours_le5_per_yr": 1117.7368421052631
+  },
+  "5.00e-07_1.0": {
+   "mean_c": 8.496544779937043,
+   "range_of_monthly_means_k": 7.055482377158892,
+   "coldest_month_mean_c": 5.187009396803601,
+   "warmest_month_mean_c": 12.242491773962493,
+   "min_hourly_c": 2.1966405732276115,
+   "hours_le0_per_yr": 0.0,
+   "hours_le5_per_yr": 741.0
+  },
+  "7.20e-07_0.75": {
+   "mean_c": 8.500531650281376,
+   "range_of_monthly_means_k": 8.23714488940719,
+   "coldest_month_mean_c": 4.655140911854633,
+   "warmest_month_mean_c": 12.892285801261822,
+   "min_hourly_c": 0.011563892394741024,
+   "hours_le0_per_yr": 0.0,
+   "hours_le5_per_yr": 1299.3684210526317
+  },
+  "7.20e-07_1.0": {
+   "mean_c": 8.498684905587096,
+   "range_of_monthly_means_k": 7.512767180676778,
+   "coldest_month_mean_c": 4.9851960315938895,
+   "warmest_month_mean_c": 12.497963212270667,
+   "min_hourly_c": 1.3674097137059193,
+   "hours_le0_per_yr": 0.0,
+   "hours_le5_per_yr": 951.1052631578947
+  },
+  "1.00e-06_0.75": {
+   "mean_c": 8.501779222396765,
+   "range_of_monthly_means_k": 8.491429030311721,
+   "coldest_month_mean_c": 4.5413213185512875,
+   "warmest_month_mean_c": 13.03275034886301,
+   "min_hourly_c": -0.6424884474568927,
+   "hours_le0_per_yr": 8.894736842105264,
+   "hours_le5_per_yr": 1427.6842105263158
+  },
+  "1.00e-06_1.0": {
+   "mean_c": 8.500284762114987,
+   "range_of_monthly_means_k": 7.86362798513142,
+   "coldest_month_mean_c": 4.827815487863524,
+   "warmest_month_mean_c": 12.691443472994944,
+   "min_hourly_c": 0.6588202965158446,
+   "hours_le0_per_yr": 0.0,
+   "hours_le5_per_yr": 1119.9473684210527
+  }
+ },
+ "lerwick": {
+  "5.00e-07_0.75": {
+   "mean_c": 8.694156290143816,
+   "range_of_monthly_means_k": 4.839925121205487,
+   "coldest_month_mean_c": 6.491008365618799,
+   "warmest_month_mean_c": 11.330933486824286,
+   "min_hourly_c": 4.555717506852499,
+   "hours_le0_per_yr": 0.0,
+   "hours_le5_per_yr": 49.10526315789474
+  },
+  "5.00e-07_1.0": {
+   "mean_c": 8.693903824689283,
+   "range_of_monthly_means_k": 4.325877652097417,
+   "coldest_month_mean_c": 6.723479077053159,
+   "warmest_month_mean_c": 11.049356729150576,
+   "min_hourly_c": 5.035816096856566,
+   "hours_le0_per_yr": 0.0,
+   "hours_le5_per_yr": 0.0
+  },
+  "7.20e-07_0.75": {
+   "mean_c": 8.6943217740257,
+   "range_of_monthly_means_k": 5.117511539847353,
+   "coldest_month_mean_c": 6.395424769902283,
+   "warmest_month_mean_c": 11.512936309749636,
+   "min_hourly_c": 4.302542690871216,
+   "hours_le0_per_yr": 0.0,
+   "hours_le5_per_yr": 85.6842105263158
+  },
+  "7.20e-07_1.0": {
+   "mean_c": 8.694201304449528,
+   "range_of_monthly_means_k": 4.571545630219356,
+   "coldest_month_mean_c": 6.599127469434318,
+   "warmest_month_mean_c": 11.170673099653674,
+   "min_hourly_c": 4.729584862534603,
+   "hours_le0_per_yr": 0.0,
+   "hours_le5_per_yr": 19.263157894736842
+  },
+  "1.00e-06_0.75": {
+   "mean_c": 8.69436201128623,
+   "range_of_monthly_means_k": 5.328710229418406,
+   "coldest_month_mean_c": 6.315655074191521,
+   "warmest_month_mean_c": 11.644365303609927,
+   "min_hourly_c": 4.064697828355737,
+   "hours_le0_per_yr": 0.0,
+   "hours_le5_per_yr": 147.73684210526315
+  },
+  "1.00e-06_1.0": {
+   "mean_c": 8.694303011028296,
+   "range_of_monthly_means_k": 4.838047897981858,
+   "coldest_month_mean_c": 6.494238698529659,
+   "warmest_month_mean_c": 11.332286596511517,
+   "min_hourly_c": 4.462869145942681,
+   "hours_le0_per_yr": 0.0,
+   "hours_le5_per_yr": 58.421052631578945
+  }
+ }
+}

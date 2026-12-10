@@ -1,18 +1,20 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
-title: "solar-vs-diesel-uk-monitoring: Techno-economic model of off-grid PV–battery versus diesel for UK remote monitoring"
+title: "solar-vs-diesel-uk-monitoring: Open-source model for multi-year, temperature-aware sizing of small off-grid PV–battery supplies"
 authors:
   - given-names: Omar Farooq Mahmood
     family-names: Al Obaidi
     affiliation: Liverpool John Moores University
     orcid: "https://orcid.org/0009-0001-9641-7155"
-version: 1.4.1
-date-released: "2026-10-21"
+version: 2.0.0
+date-released: "2026-12-10"
 repository-code: "https://github.com/ii0mer/solar-vs-diesel-uk-monitoring"
 license: MIT
-abstract: "Techno-economic feasibility of off-grid solar PV–battery systems for remote environmental monitoring in the UK: a comparative study across the solar-resource gradient."
+abstract: "Hourly model, data and results for sizing and costing small off-grid photovoltaic–battery supplies for winter-governed monitoring loads at six UK sites: multi-year reliability classes, enclosure thermal model, test against measured irradiance, and comparison with lead-acid, fuel-cell and diesel alternatives. Version 1.4.1 holds the analysis of the original four-site study."
 keywords:
+  - typical meteorological year
+  - loss-of-load probability
   - solar photovoltaic
   - battery storage
   - diesel generator

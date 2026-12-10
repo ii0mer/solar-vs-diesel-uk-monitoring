@@ -52,3 +52,15 @@ results/*.npz
 # v2 raw inputs (large; compressed copies are committed instead)
 data/pvgis_v2/*.csv
 results/v2/*/grid_*.npz
+
+# superseded exploratory run (cabinet with solar gain); not part of v2.0
+results/v2/sarah3_solar_gain_run/
+
+# BSRN measurements are not redistributed (BSRN data release guidelines)
+data/bsrn/*.tab
+data/bsrn/*.csv
+data/bsrn/*.zip
+
+# journal artwork written by src.figures_v2
+!figures/v2/*.png
+!figures/v2/*.tif

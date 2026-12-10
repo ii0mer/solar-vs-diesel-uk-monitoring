@@ -1,7 +1,7 @@
 [project]
 name = "solar-vs-diesel-uk-monitoring"
-version = "1.4.1"
-description = "Techno-economic feasibility of off-grid solar PV–battery systems for remote environmental monitoring in the UK: a comparative study across the solar-resource gradient"
+version = "2.0.0"
+description = "Multi-year, temperature-aware sizing and costing of small off-grid PV–battery supplies for winter-governed monitoring loads in the UK"
 readme = "README.md"
 license = { file = "LICENSE" }
 authors = [{ name = "Omar Farooq Mahmood Al Obaidi" }]
@@ -20,7 +20,7 @@ dev = [
     "pytest>=7.0",
 ]
 fast = [
-    "numba>=0.59",   # optional: accelerates the sixteen-year loops in src/multiyear.py
+    "numba>=0.59",   # accelerates the multi-year loops (src/multiyear.py, src/engine.py)
 ]
 
 [project.urls]

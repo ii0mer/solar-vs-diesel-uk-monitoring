@@ -1,0 +1,206 @@
+{
+ "1 submitted: SARAH-2 2005-2020, no horizon, v1 model": {
+  "Southampton": {
+   "design": [
+    500.0,
+    2.0
+   ],
+   "cost_index_5pct": 11775.297496008176,
+   "n_years": 16
+  },
+  "Birmingham": {
+   "design": [
+    800.0,
+    1.5
+   ],
+   "cost_index_5pct": 12566.623603633467,
+   "n_years": 16
+  },
+  "Liverpool": {
+   "design": [
+    550.0,
+    2.0
+   ],
+   "cost_index_5pct": 12000.297496008176,
+   "n_years": 16
+  },
+  "Edinburgh": {
+   "design": [
+    850.0,
+    1.75
+   ],
+   "cost_index_5pct": 13070.96054982082,
+   "n_years": 16
+  }
+ },
+ "2 SARAH-3, 2005-2020": {
+  "Southampton": {
+   "design": [
+    650.0,
+    1.5
+   ],
+   "cost_index_5pct": 11891.623603633467,
+   "n_years": 16
+  },
+  "Birmingham": {
+   "design": [
+    750.0,
+    1.5
+   ],
+   "cost_index_5pct": 12341.623603633467,
+   "n_years": 16
+  },
+  "Liverpool": {
+   "design": [
+    650.0,
+    1.75
+   ],
+   "cost_index_5pct": 12170.96054982082,
+   "n_years": 16
+  },
+  "Edinburgh": {
+   "design": [
+    750.0,
+    2.0
+   ],
+   "cost_index_5pct": 12900.297496008176,
+   "n_years": 16
+  }
+ },
+ "3 SARAH-3, 2005-2023": {
+  "Southampton": {
+   "design": [
+    800.0,
+    1.25
+   ],
+   "cost_index_5pct": 12287.286657446113,
+   "n_years": 19
+  },
+  "Birmingham": {
+   "design": [
+    700.0,
+    2.25
+   ],
+   "cost_index_5pct": 12954.63444219553,
+   "n_years": 19
+  },
+  "Liverpool": {
+   "design": [
+    650.0,
+    1.75
+   ],
+   "cost_index_5pct": 12170.96054982082,
+   "n_years": 19
+  },
+  "Edinburgh": {
+   "design": [
+    700.0,
+    2.5
+   ],
+   "cost_index_5pct": 13233.971388382883,
+   "n_years": 19
+  }
+ },
+ "4 + terrain horizon": {
+  "Southampton": {
+   "design": [
+    800.0,
+    1.25
+   ],
+   "cost_index_5pct": 12287.286657446113,
+   "n_years": 19
+  },
+  "Birmingham": {
+   "design": [
+    700.0,
+    2.25
+   ],
+   "cost_index_5pct": 12954.63444219553,
+   "n_years": 19
+  },
+  "Liverpool": {
+   "design": [
+    650.0,
+    1.75
+   ],
+   "cost_index_5pct": 12170.96054982082,
+   "n_years": 19
+  },
+  "Edinburgh": {
+   "design": [
+    850.0,
+    2.25
+   ],
+   "cost_index_5pct": 13629.63444219553,
+   "n_years": 19
+  }
+ },
+ "5 + low-voltage disconnect hysteresis": {
+  "Southampton": {
+   "design": [
+    700.0,
+    1.5
+   ],
+   "cost_index_5pct": 12116.623603633467,
+   "n_years": 19
+  },
+  "Birmingham": {
+   "design": [
+    700.0,
+    2.25
+   ],
+   "cost_index_5pct": 12954.63444219553,
+   "n_years": 19
+  },
+  "Liverpool": {
+   "design": [
+    600.0,
+    2.0
+   ],
+   "cost_index_5pct": 12225.297496008176,
+   "n_years": 19
+  },
+  "Edinburgh": {
+   "design": [
+    750.0,
+    2.5
+   ],
+   "cost_index_5pct": 13458.971388382883,
+   "n_years": 19
+  }
+ },
+ "6 + enclosure thermal model (central)": {
+  "Southampton": {
+   "design": [
+    700.0,
+    1.5
+   ],
+   "cost_index_5pct": 12116.623603633467,
+   "n_years": 19
+  },
+  "Birmingham": {
+   "design": [
+    700.0,
+    2.25
+   ],
+   "cost_index_5pct": 12954.63444219553,
+   "n_years": 19
+  },
+  "Liverpool": {
+   "design": [
+    650.0,
+    2.0
+   ],
+   "cost_index_5pct": 12450.297496008176,
+   "n_years": 19
+  },
+  "Edinburgh": {
+   "design": [
+    850.0,
+    2.25
+   ],
+   "cost_index_5pct": 13629.63444219553,
+   "n_years": 19
+  }
+ }
+}

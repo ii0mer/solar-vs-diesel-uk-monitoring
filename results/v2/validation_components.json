@@ -1,0 +1,220 @@
+{
+ "lerwick": {
+  "all_year": {
+   "hours": 90451,
+   "poa_direct": {
+    "satellite_kwh_m2": 4148.68307,
+    "measured_kwh_m2": 3699.949308,
+    "ratio": 1.12128105675117
+   },
+   "poa_sky_diffuse": {
+    "satellite_kwh_m2": 4253.32449,
+    "measured_kwh_m2": 4393.601901999999,
+    "ratio": 0.9680723435739264
+   },
+   "poa_ground_diffuse": {
+    "satellite_kwh_m2": 392.1084399999999,
+    "measured_kwh_m2": 398.144017,
+    "ratio": 0.9848407190808043
+   },
+   "global": {
+    "satellite_kwh_m2": 8794.116,
+    "measured_kwh_m2": 8491.695227,
+    "ratio": 1.0356137102092913
+   },
+   "direct_share_satellite": 0.4717566916333603,
+   "direct_share_measured": 0.4357138603179876,
+   "excess_kwh_m2": 302.42077300000005,
+   "excess_from_direct_pct": 148.38060148731904
+  },
+  "winter_nov_feb": {
+   "hours": 30830,
+   "poa_direct": {
+    "satellite_kwh_m2": 468.27937,
+    "measured_kwh_m2": 416.64987299999996,
+    "ratio": 1.1239157872010201
+   },
+   "poa_sky_diffuse": {
+    "satellite_kwh_m2": 285.00753000000003,
+    "measured_kwh_m2": 318.29762800000003,
+    "ratio": 0.8954120449807437
+   },
+   "poa_ground_diffuse": {
+    "satellite_kwh_m2": 17.682579999999998,
+    "measured_kwh_m2": 19.646244,
+    "ratio": 0.9000488846621267
+   },
+   "global": {
+    "satellite_kwh_m2": 770.96948,
+    "measured_kwh_m2": 754.5937449999999,
+    "ratio": 1.0217013924492577
+   },
+   "direct_share_satellite": 0.6073902821678492,
+   "direct_share_measured": 0.5521512413278751,
+   "excess_kwh_m2": 16.375735000000102,
+   "excess_from_direct_pct": 315.280486646857
+  },
+  "dec_jan": {
+   "hours": 16138,
+   "poa_direct": {
+    "satellite_kwh_m2": 148.93776,
+    "measured_kwh_m2": 119.082821,
+    "ratio": 1.2507073543378688
+   },
+   "poa_sky_diffuse": {
+    "satellite_kwh_m2": 82.21345000000001,
+    "measured_kwh_m2": 96.75276500000001,
+    "ratio": 0.8497271369970667
+   },
+   "poa_ground_diffuse": {
+    "satellite_kwh_m2": 4.451899999999999,
+    "measured_kwh_m2": 5.224861999999999,
+    "ratio": 0.8520607817010287
+   },
+   "global": {
+    "satellite_kwh_m2": 235.60311000000002,
+    "measured_kwh_m2": 221.060448,
+    "ratio": 1.065785906667483
+   },
+   "direct_share_satellite": 0.6321553225676859,
+   "direct_share_measured": 0.5386889517205719,
+   "excess_kwh_m2": 14.54266200000001,
+   "excess_from_direct_pct": 205.29211914572437
+  },
+  "winter_days_by_tercile": {
+   "dull": {
+    "days": 323,
+    "direct_ratio": 3.3917317545441237,
+    "diffuse_ratio": 0.9994563031089926,
+    "global_ratio": 1.224090129227678,
+    "measured_direct_share": 0.09389964938357204,
+    "satellite_direct_share": 0.2601788993721914
+   },
+   "middle": {
+    "days": 322,
+    "direct_ratio": 1.9338887441424435,
+    "diffuse_ratio": 0.8999040458822007,
+    "global_ratio": 1.2311017124813928,
+    "measured_direct_share": 0.32031196124706396,
+    "satellite_direct_share": 0.5031653276002166
+   },
+   "bright": {
+    "days": 322,
+    "direct_ratio": 1.018568168316354,
+    "diffuse_ratio": 0.8741598650438043,
+    "global_ratio": 0.9653347091704437,
+    "measured_direct_share": 0.6313684328425369,
+    "satellite_direct_share": 0.6661852951768696
+   }
+  }
+ },
+ "camborne": {
+  "all_year": {
+   "hours": 96574,
+   "poa_direct": {
+    "satellite_kwh_m2": 6391.7155999999995,
+    "measured_kwh_m2": 6221.017523,
+    "ratio": 1.0274389320346557
+   },
+   "poa_sky_diffuse": {
+    "satellite_kwh_m2": 5896.16639,
+    "measured_kwh_m2": 5738.6505130000005,
+    "ratio": 1.027448243562345
+   },
+   "poa_ground_diffuse": {
+    "satellite_kwh_m2": 401.53524,
+    "measured_kwh_m2": 409.758114,
+    "ratio": 0.9799323705399522
+   },
+   "global": {
+    "satellite_kwh_m2": 12689.417230000001,
+    "measured_kwh_m2": 12369.426150000001,
+    "ratio": 1.0258695169945293
+   },
+   "direct_share_satellite": 0.5037044242574723,
+   "direct_share_measured": 0.5029350147338888,
+   "excess_kwh_m2": 319.99108000000007,
+   "excess_from_direct_pct": 53.34463604422944
+  },
+  "winter_nov_feb": {
+   "hours": 32619,
+   "poa_direct": {
+    "satellite_kwh_m2": 1274.29857,
+    "measured_kwh_m2": 1078.26501,
+    "ratio": 1.1818046196268577
+   },
+   "poa_sky_diffuse": {
+    "satellite_kwh_m2": 917.86577,
+    "measured_kwh_m2": 875.8463459999999,
+    "ratio": 1.0479757941468881
+   },
+   "poa_ground_diffuse": {
+    "satellite_kwh_m2": 45.74181,
+    "measured_kwh_m2": 44.14669,
+    "ratio": 1.0361322672209399
+   },
+   "global": {
+    "satellite_kwh_m2": 2237.90615,
+    "measured_kwh_m2": 1998.258046,
+    "ratio": 1.1199285069712164
+   },
+   "direct_share_satellite": 0.5694155539096222,
+   "direct_share_measured": 0.5396024863547578,
+   "excess_kwh_m2": 239.64810400000005,
+   "excess_from_direct_pct": 81.80058874991134
+  },
+  "dec_jan": {
+   "hours": 16581,
+   "poa_direct": {
+    "satellite_kwh_m2": 532.18997,
+    "measured_kwh_m2": 424.860463,
+    "ratio": 1.2526229582346429
+   },
+   "poa_sky_diffuse": {
+    "satellite_kwh_m2": 364.94063,
+    "measured_kwh_m2": 338.66450199999997,
+    "ratio": 1.0775874880444365
+   },
+   "poa_ground_diffuse": {
+    "satellite_kwh_m2": 16.99839,
+    "measured_kwh_m2": 15.954356999999998,
+    "ratio": 1.0654387387721111
+   },
+   "global": {
+    "satellite_kwh_m2": 914.12899,
+    "measured_kwh_m2": 779.4793219999999,
+    "ratio": 1.1727430917019246
+   },
+   "direct_share_satellite": 0.582182575787253,
+   "direct_share_measured": 0.545056746226297,
+   "excess_kwh_m2": 134.64966800000008,
+   "excess_from_direct_pct": 79.71019059623673
+  },
+  "winter_days_by_tercile": {
+   "dull": {
+    "days": 406,
+    "direct_ratio": 5.653424202127661,
+    "diffuse_ratio": 1.2020398990491203,
+    "global_ratio": 1.443816891273634,
+    "measured_direct_share": 0.054315012086757555,
+    "satellite_direct_share": 0.21267641743632715
+   },
+   "middle": {
+    "days": 405,
+    "direct_ratio": 1.6770929646858714,
+    "diffuse_ratio": 1.0311488683233636,
+    "global_ratio": 1.2618141011972797,
+    "measured_direct_share": 0.35709782653461336,
+    "satellite_direct_share": 0.47462320481088227
+   },
+   "bright": {
+    "days": 405,
+    "direct_ratio": 1.0422630985951833,
+    "diffuse_ratio": 1.0076172073409433,
+    "global_ratio": 1.0306560154581532,
+    "measured_direct_share": 0.6649795194514013,
+    "satellite_direct_share": 0.6724684124000964
+   }
+  }
+ }
+}

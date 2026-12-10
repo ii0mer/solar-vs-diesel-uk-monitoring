@@ -149,14 +149,14 @@ def _read_text(path: Path) -> str:
 
 
 def load_seriescalc_v2(key: str, horizon: bool = True, plane: str = 'tilted',
-                       data_dir=DATA_DIR_V2) -> PvgisSeries:
+                       data_dir=DATA_DIR_V2, tilt15: bool = False) -> PvgisSeries:
     """One v2 file: ``plane='tilted'`` (latitude tilt, PV power for 1 kWp,
     terrain horizon on or off) or ``plane='horizontal'`` (irradiance only,
     horizon off; used for the comparison with ground measurements)."""
     if plane == 'horizontal':
         name = f'{key}_sarah3_2005_2023_ghi.csv'
     else:
-        name = f'{key}_sarah3_2005_2023{"_horizon" if horizon else ""}.csv'
+        name = f'{key}_sarah3_2005_2023{"_horizon" if horizon else ""}{"_tilt15" if tilt15 else ""}.csv'
     path = _v2_path(name, data_dir)
     text = _read_text(path)
     meta = _parse_header(text)

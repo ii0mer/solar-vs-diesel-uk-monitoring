@@ -15,11 +15,18 @@ south-west England) are compared with the PVGIS series used in the study:
    by satellite plane-of-array irradiance - annual loss-of-load of a fixed
    design, and the design each input selects.
 
-    python -m src.bsrn_validation <dir with <station>_bsrn_hourly.csv>   -> results/v2/validation_bsrn.json
+5. components: satellite against measured direct and diffuse irradiation in
+   the array plane, and winter days split into thirds;
+6. sensitivity of the winter statistics to the quality control of the
+   measurements (other hourly files given as ``name=dir``).
+
+    python -m src.bsrn_validation <dir with <station>_bsrn_hourly.csv> [name=dir ...]
+        -> results/v2/validation_bsrn.json, validation_components.json, validation_qc_sensitivity.json
 
 The hourly measured files are produced from the PANGAEA series
 (doi:10.1594/PANGAEA.945264 Lerwick, doi:10.1594/PANGAEA.945262 Camborne;
-BSRN-1.0 licence) by ``tools/bsrn_hourly.py``.
+BSRN-1.0 licence) by ``tools/bsrn_hourly.py``. The measurements are not
+redistributed with the repository.
 """
 from __future__ import annotations
 import json
@@ -251,23 +258,121 @@ def end_to_end(key: str, meas: pd.DataFrame, years=range(2005, 2017)) -> dict:
     return out
 
 
-def main(meas_dir):
-    out = {}
+def components(key: str, meas: pd.DataFrame, years=range(2005, 2017)) -> dict:
+    """Satellite against measured direct and diffuse irradiation in the array plane (valid hours of ``years``):
+    whole year, November-February and December-January, and winter days split into thirds by the mean of the
+    satellite and measured daily totals, so that neither series is favoured by the selection."""
+    d = ps.load_seriescalc_v2(key, horizon=True).data
+    m = meas.reindex(d.index)
+    yr = d.index.year.values
+    valid = m['poa_valid'].fillna(False).values.astype(bool) & (yr >= min(years)) & (yr <= max(years))
+    mo = d.index.month.values
+    res = {}
+    for label, mask in (('all_year', valid), ('winter_nov_feb', valid & np.isin(mo, WINTER)),
+                        ('dec_jan', valid & np.isin(mo, (12, 1)))):
+        r = {'hours': int(mask.sum())}
+        tot_s = tot_m = 0.0
+        for c in ('poa_direct', 'poa_sky_diffuse', 'poa_ground_diffuse'):
+            a, b = float(d[c].values[mask].sum()), float(m[c].values[mask].sum())
+            r[c] = {'satellite_kwh_m2': a / 1000.0, 'measured_kwh_m2': b / 1000.0, 'ratio': a / b if b > 0 else None}
+            tot_s += a
+            tot_m += b
+        r['global'] = {'satellite_kwh_m2': tot_s / 1000.0, 'measured_kwh_m2': tot_m / 1000.0, 'ratio': tot_s / tot_m}
+        r['direct_share_satellite'] = r['poa_direct']['satellite_kwh_m2'] / (tot_s / 1000.0)
+        r['direct_share_measured'] = r['poa_direct']['measured_kwh_m2'] / (tot_m / 1000.0)
+        r['excess_kwh_m2'] = (tot_s - tot_m) / 1000.0
+        r['excess_from_direct_pct'] = (100.0 * (r['poa_direct']['satellite_kwh_m2'] - r['poa_direct']['measured_kwh_m2'])
+                                       / r['excess_kwh_m2']) if abs(r['excess_kwh_m2']) > 1e-9 else None
+        res[label] = r
+    w = valid & np.isin(mo, WINTER)
+    df = pd.DataFrame({'sd': d['poa_direct'].values, 'sf': (d['poa_sky_diffuse'] + d['poa_ground_diffuse']).values,
+                       'md': m['poa_direct'].values, 'mf': (m['poa_sky_diffuse'] + m['poa_ground_diffuse']).values},
+                      index=d.index)[w]
+    g = df.groupby(df.index.floor('D'))
+    day = g.sum()[g['sd'].count() == 24] / 1000.0
+    avg = 0.5 * (day['sd'] + day['sf'] + day['md'] + day['mf'])
+    terc = pd.qcut(avg, 3, labels=['dull', 'middle', 'bright'])
+    res['winter_days_by_tercile'] = {}
+    for t in ('dull', 'middle', 'bright'):
+        x = day[terc == t]
+        res['winter_days_by_tercile'][t] = {
+            'days': int(len(x)),
+            'direct_ratio': float(x['sd'].sum() / x['md'].sum()) if x['md'].sum() > 0 else None,
+            'diffuse_ratio': float(x['sf'].sum() / x['mf'].sum()),
+            'global_ratio': float((x['sd'] + x['sf']).sum() / (x['md'] + x['mf']).sum()),
+            'measured_direct_share': float(x['md'].sum() / (x['md'] + x['mf']).sum()),
+            'satellite_direct_share': float(x['sd'].sum() / (x['sd'] + x['sf']).sum())}
+    return res
+
+
+def tail_statistics(key: str, meas: pd.DataFrame) -> dict:
+    """Coverage and winter array-plane statistics of one measured series. Used to compare quality-control
+    variants of the measurements without repeating the design runs."""
+    d = ps.load_seriescalc_v2(key, horizon=True).data
+    m = meas.reindex(d.index)
+    valid = m['poa_valid'].fillna(False).values.astype(bool)
+    yr, mo = d.index.year.values, d.index.month.values
+    daylight = d['sun_elevation'].values > 0
+    cov = {int(y): float(valid[(yr == y) & daylight & np.isin(mo, (10, 11, 12, 1, 2, 3))].mean() * 100.0)
+           for y in range(2005, 2017)}
+    df = pd.DataFrame({'meas': (m['poa_direct'] + m['poa_sky_diffuse'] + m['poa_ground_diffuse']).values,
+                       'sat': d['poa_global'].values, 'meas_dir': m['poa_direct'].values,
+                       'sat_dir': d['poa_direct'].values}, index=d.index)[valid]
+    g = df.groupby(df.index.floor('D'))
+    day = g.sum()[g['meas'].count() == 24] / 1000.0
+    wd = day[np.isin(day.index.month, WINTER)]
+    out = {'valid_hours': int(valid.sum()), 'winter_daylight_measured_pct': cov,
+           'well_measured_years': [y for y in cov if cov[y] >= 95.0], 'winter_days': int(len(wd)),
+           'winter_bias_pct': float((wd['sat'].sum() / wd['meas'].sum() - 1) * 100.0),
+           'winter_direct_bias_pct': float((wd['sat_dir'].sum() / wd['meas_dir'].sum() - 1) * 100.0)}
+    idx = pd.date_range(day.index.min(), day.index.max(), freq='D')
+    r = day.reindex(idx).rolling(10, min_periods=10).sum().dropna()
+    r = r[np.isin(r.index.month, WINTER)]
+    out['ten_day_windows'] = int(len(r))
+    for q in (1, 5, 10, 50):
+        out[f'ten_day_q{q}_satellite_over_measured_pct'] = float((np.percentile(r['sat'], q) / np.percentile(r['meas'], q) - 1) * 100.0)
+    rank = (wd['sat'] + wd['meas']) / 2.0
+    dull = wd[rank <= rank.quantile(1.0 / 3.0)]
+    out['dull_third_direct_share_satellite_pct'] = float(dull['sat_dir'].sum() / dull['sat'].sum() * 100.0)
+    out['dull_third_direct_share_measured_pct'] = float(dull['meas_dir'].sum() / dull['meas'].sum() * 100.0)
+    return out
+
+
+def main(meas_dir, *variants):
+    """``meas_dir`` holds the hourly files of the main processing; each further argument ``name=dir`` names a
+    directory with the same files under another quality-control variant (sensitivity only)."""
+    out, comp, sens = {}, {}, {}
     for key in STATIONS:
-        meas = _load_meas(Path(meas_dir) / f'{key}_bsrn_hourly.csv')
+        path = Path(meas_dir) / f'{key}_bsrn_hourly.csv'
+        meas = _load_meas(path)
         st = {'ghi': {}}
         for db in ('sarah3', 'sarah2', 'era5'):
             st['ghi'][db] = ghi_comparison(meas, _load_h(key, db))
         # measurement uncertainty indicator: pyranometer global against component sum
         v = meas[meas['ghi_valid'] & meas['ghi_sum'].notna() & (meas['ghi'] > 20)]
         st['global_vs_component_sum_bias_pct'] = float((v['ghi'].mean() - v['ghi_sum'].mean()) / v['ghi_sum'].mean() * 100.0)
+        st['measured_from'], st['measured_to'] = str(meas.index.min()), str(meas.index.max())
+        qcfile = Path(str(path) + '.qc.json')
+        if qcfile.exists():
+            st['quality_control'] = json.loads(qcfile.read_text())
         st['end_to_end'] = end_to_end(key, meas)
         out[key] = st
+        comp[key] = components(key, meas)
+        sens[key] = {'main': tail_statistics(key, meas)}
+        for item in variants:
+            name, vdir = item.split('=', 1)
+            vpath = Path(vdir) / f'{key}_bsrn_hourly.csv'
+            sens[key][name] = tail_statistics(key, _load_meas(vpath))
+            vq = Path(str(vpath) + '.qc.json')
+            if vq.exists():
+                sens[key][name]['quality_control'] = json.loads(vq.read_text())
         print(key, 'done', flush=True)
     (R.RESULTS).mkdir(parents=True, exist_ok=True)
     (R.RESULTS / 'validation_bsrn.json').write_text(json.dumps(out, indent=1, default=float))
+    (R.RESULTS / 'validation_components.json').write_text(json.dumps(comp, indent=1, default=float))
+    (R.RESULTS / 'validation_qc_sensitivity.json').write_text(json.dumps(sens, indent=1, default=float))
     return out
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    main(*sys.argv[1:])

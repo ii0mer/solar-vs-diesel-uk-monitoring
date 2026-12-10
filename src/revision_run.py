@@ -319,8 +319,31 @@ def bridge():
     (R.RESULTS / 'bridge.json').write_text(json.dumps(out, indent=1, default=_json))
 
 
+def tilt():
+    """Classes A and D with the array at latitude + 15 degrees (central scenario)."""
+    out = {}
+    recs = R.load_records('sarah3_tilt15')
+    for key, rec in recs.items():
+        site = json.loads((R.RESULTS / 'sarah3' / f'site_{key}.json').read_text())
+        pv_g, b_g = R.auto_grid(rec, R.CENTRAL, max_designs=2600)
+        g = R.grid_eval(rec, R.CENTRAL, pv_g, b_g)
+        res = {'dec_daily_kwh_per_kwp': {ch: float(rec.pv_kwp[ch][rec.index.month.values == 12].sum() / 1000.0 / rec.n_years / 31.0) for ch in R.CHAINS},
+               'annual_kwh_per_kwp': {ch: float(rec.pv_kwp[ch].sum() / 1000.0 / rec.n_years) for ch in R.CHAINS}}
+        for cn in ('A', 'D'):
+            tgt, allow = CLASSES[cn]
+            i, d = R.select_design(g, tgt, allow, R.CHAINS)
+            res[cn] = None if d is None else {'design': d, 'npc_5pct': npc(d[0], d[1], R.CENTRAL)[0],
+                                              'latitude_tilt_design': [site['classes'][cn]['pv_wp'], site['classes'][cn]['battery_kwh']],
+                                              'latitude_tilt_npc_5pct': site['classes'][cn]['npc_5pct']}
+        out[rec.name] = res
+        print(rec.name, res, flush=True)
+    (R.RESULTS / 'tilt15.json').write_text(json.dumps(out, indent=1, default=_json))
+
+
 if __name__ == '__main__':
-    if sys.argv[1] == 'bridge':
+    if sys.argv[1] == 'tilt':
+        tilt()
+    elif sys.argv[1] == 'bridge':
         bridge()
     else:
         main(sys.argv[1], sys.argv[2].split(',') if len(sys.argv) > 2 else None)

@@ -1,4 +1,111 @@
-# Techno-Economic Feasibility of Off-Grid Solar PV–Battery Systems for Remote Environmental Monitoring in the UK
+# Typical-year sizing overstates the reliability of small off-grid PV–battery supplies
+
+Open-source hourly model for sizing and costing small off-grid photovoltaic (PV)–battery supplies for
+winter-governed monitoring loads, applied to a continuous 14.64 W station load at six UK sites between
+50.9 and 60.1°N. This is the code, data and results behind the article
+*Typical-year sizing overstates the reliability of small off-grid photovoltaic–battery supplies: Multi-year, temperature-aware design for winter-governed monitoring loads in the UK* (O. F. M. Al Obaidi and M. Sooi, revised manuscript SETA-D-26-07804).
+
+[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.11+-blue)](https://www.python.org/)
+
+The repository holds two analyses. **v2.0** (this page) is the revised study. **v1.4.1** is the analysis of the
+original submission (four sites, 2005–2020); it is kept at tag `v1.4.1` and described in the second half of this
+file. The two share the load model, the PV chain and the cost basis.
+
+## What v2.0 shows
+
+- **Typical-year sizing fails in real years.** The cheapest design that keeps the loss-of-load probability
+  (LOLP) at or below 1% on the typical meteorological year exceeds 1% in 3–14 of the 19 real
+  years 2005–2023, with outages of up to 227 h.
+- **Reliability can be bought in defined classes on a multi-year record.** Class A (LOLP ≤ 1% in all but one
+  year) costs 3–13% more than the typical-year design, class B (≤ 1% in every year)
+  8–31%, class C (≤ 0.1% in every year) 21–48% and class D (no unmet hour)
+  21–50%. A seasonal block bootstrap of 3,000 synthetic years puts the annual probability of exceeding
+  1% at 2–21% for class A and at most 4.1% for class B.
+- **The battery's charge-temperature limit belongs inside the sizing.** With a lumped enclosure thermal model, a
+  battery left at air temperature raises lifetime cost by up to 65% at the cold sites; an insulated
+  cabinet warmed by the station's own electronics is enough under a 0 °C charge limit but not under a 5 °C one.
+- **Satellite irradiance is optimistic in the dullest winter weeks.** Against one-minute measurements at the two UK
+  stations of the Baseline Surface Radiation Network, the 5th percentile of ten-day winter irradiation in the array
+  plane is overstated by 24% (Lerwick) and 40% (Camborne); a 15% margin on array
+  and battery covered the shortfall at both stations.
+- **Against a diesel set, attendance decides.** A battery-buffered diesel set costs £41.1k over 25 years
+  with 12 visits a year and £12.9k with 2; the class A PV supply costs
+  £12.3–22.1k. With wear-based servicing diesel is level with PV in southern England and
+  cheaper further north.
+
+### Designs (governing year 24 of 25, worse of two PV conversion models)
+
+| Site | December yield (kWh/kWp/day) | Typical-year design (Wp/kWh) | Years ≤ 1%, of 19 | Class A | Class B | Class D | NPC typical / A / B / D (£k, 25 years at 5%) |
+|---|---|---|---|---|---|---|---|
+| Southampton (50.9°N) | 1.32 | 525/1.875 | 15 | 725/1.375 | 850/1.375 | 1,025/2.25 | 12.0 / 12.3 / 12.9 / 14.7 |
+| Birmingham (52.5°N) | 1.23 | 550/1.5 | 5 | 700/2.25 | 1,050/2.75 | 1,100/4.5 | 11.7 / 13.2 / 15.3 / 17.5 |
+| Liverpool (53.4°N) | 1.06 | 625/1.375 | 10 | 625/2.0 | 775/2.375 | 850/3.0 | 11.9 / 12.6 / 13.7 / 14.7 |
+| Eskdalemuir (55.3°N) | 0.68 | 1,150/1.75 | 10 | 1,200/3.25 | 1,300/3.0 | 1,400/3.5 | 14.7 / 16.6 / 16.7 / 17.8 |
+| Edinburgh (56.0°N) | 0.90 | 700/2.25 | 12 | 850/2.25 | 800/4.5 | 850/5.5 | 13.2 / 13.9 / 16.2 / 17.5 |
+| Lerwick (60.1°N) | 0.31 | 1,900/3.75 | 16 | 1,750/6.0 | 2,600/3.5 | 2,250/7.0 | 20.3 / 22.1 / 23.2 / 25.5 |
+
+### Diesel benchmark (2 kVA set recharging a buffer battery, 84 L of fuel a year)
+
+| Attendance regime | NPC (£k, 25 years at 5%) |
+|---|---|
+| Standby regime, 12 diesel visits a year | 41.1 |
+| Wear-based servicing, 2 diesel visits a year | 12.9 |
+| Shared with existing station visits (marginal cost) | 10.6 |
+
+## Reproduce v2.0
+
+```bash
+pip install -e ".[dev,fast]"
+pytest -q                                   # unit tests, including agreement of the v2 engine with the v1.4.1 model
+python -m src.revision_run sarah3           # six sites: typical-year designs, classes, front, bootstrap, enclosures
+python -m src.revision_econ sarah3          # costs, alternatives, load classes, factorial experiment
+python -m src.revision_run bridge           # from the rule of the original submission to the revised designs
+python -m src.revision_run tilt             # array tilted 15 degrees steeper
+python -m src.revision_extra sarah3         # sizing margins, soil diffusivity, winter resource, soil check
+python -m src.bsrn_validation <dir>         # test against measurements (needs the BSRN files, see below)
+python -m src.figdata_v2 <dir>
+python -m src.figures_v2                    # Figures 1-5 and the graphical abstract -> figures/v2/
+```
+
+Results are written to `results/v2/` and are committed, so the figures can be redrawn without running the model.
+The six-site analysis and the cost run together take roughly an hour of processor time with `numba`.
+
+| Module | Purpose |
+|---|---|
+| `src/engine.py` | Hourly energy balance with enclosure thermal node, temperature-dependent LFP charge acceptance, low-voltage disconnect (numba) |
+| `src/revision.py`, `src/revision_run.py` | Records, grids, reliability classes, bootstrap, enclosure options, bridge and tilt runs |
+| `src/revision_econ.py`, `src/comparators.py` | Discounted cash flow; PV–lead-acid, fuel-cell and diesel hybrids; diesel attendance regimes; load classes; factorial |
+| `src/revision_extra.py` | Margins, single-chain designs, soil diffusivity, winter resource statistics |
+| `src/bsrn_validation.py`, `tools/bsrn_hourly.py` | Test of irradiance and designs against BSRN measurements; conversion and quality control of the one-minute files |
+| `src/figdata_v2.py`, `src/figures_v2.py` | Figure data and figures |
+| `src/fetch_v2.py` | Download of the PVGIS 5.3 series |
+
+## Data
+
+- **PVGIS 5.3 (PVGIS-SARAH3), hourly 2005–2023**, for the six sites and Camborne, with and without terrain horizon, plus
+  the typical meteorological years: `data/pvgis_v2/*.csv.gz`. PVGIS data © European Union, 2001–2026.
+- **Baseline Surface Radiation Network (BSRN) one-minute measurements**, Lerwick and Camborne, January 2005 to July
+  2017. These files are **not redistributed here** (BSRN data release guidelines). Download them from PANGAEA
+  (Lerwick: doi:10.1594/PANGAEA.945264; Camborne: doi:10.1594/PANGAEA.945262) and convert them with
+  `tools/bsrn_hourly.py`; see `data/bsrn/README.md`. The statistics derived from them are in
+  `results/v2/validation_*.json`.
+
+## Use of AI tools
+
+The code of the v2.0 model and analysis was written, run and debugged with an AI coding assistant (Claude,
+Anthropic) working under the authors' direction. Every result is computed by the deterministic code in this
+repository from the public input data; none was generated by a language model.
+
+## Citation
+
+See `CITATION.cff`. Please cite the article when it is published and this repository (tag `v2.0.0`).
+
+---
+
+# v1.4.1: the analysis of the original submission
+
+**Techno-Economic Feasibility of Off-Grid Solar PV–Battery Systems for Remote Environmental Monitoring in the UK** (four sites, PVGIS-SARAH2 2005–2020). Kept unchanged for the record; its conclusion that PV is about three times cheaper than diesel holds only under monthly diesel attendance, as v2.0 shows.
 
 Hourly techno-economic model comparing an off-grid solar PV–lithium iron phosphate (LFP) battery supply with a small diesel generator for a 14.64 W continuous environmental-monitoring load at four UK sites (Southampton, Birmingham, Liverpool, Edinburgh). MSc dissertation code; every number in the paper is regenerated by one command (`python -m src.make_all`) and written to `results/numbers.json`.
 
