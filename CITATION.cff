@@ -8,7 +8,7 @@ authors:
     affiliation: Liverpool John Moores University
     orcid: "https://orcid.org/0009-0001-9641-7155"
 version: 2.0.0
-date-released: "2026-12-10"
+date-released: "2026-12-11"
 repository-code: "https://github.com/ii0mer/solar-vs-diesel-uk-monitoring"
 license: MIT
 abstract: "Hourly model, data and results for sizing and costing small off-grid photovoltaic–battery supplies for winter-governed monitoring loads at six UK sites: multi-year reliability classes, enclosure thermal model, test against measured irradiance, and comparison with lead-acid, fuel-cell and diesel alternatives. Version 1.4.1 holds the analysis of the original four-site study."
